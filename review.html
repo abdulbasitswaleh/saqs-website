@@ -360,12 +360,14 @@ function submitReview() {
 
   localStorage.setItem("saqs_reviews", JSON.stringify(reviews));
 
-  document.getElementById("message").textContent =
+document.getElementById("message").textContent =
     "Evaluation submitted and saved successfully!";
 
-  loadExample();
-}
-
+document.getElementById("message").scroll
+ IntoView({
+     behaviour:  "smooth",
+   block:  "center"
+  });
 function exportReviews() {
   const reviews = localStorage.getItem("saqs_reviews") || "[]";
 
