@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAQS Dataset Review</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #090f20;
+  color: #eef0ff;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(120deg,#211d46,#492078);
+  border-radius: 12px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #c8c5e8;
+}
+
+.container {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #171e35;
+  border: 1px solid #29314c;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #bba5ff;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+select, textarea, input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #394361;
+  background: #202943;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.example {
+  background: #202943;
+  padding: 15px;
+  border-radius: 9px;
+  margin-top: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.score button {
+  padding: 12px 5px;
+  background: #292f4b;
+  color: white;
+  border: 1px solid #444c6b;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.score button.selected {
+  background: #7042bb;
+  border-color: #bba5ff;
+}
+
+button {
+  font-size: 14px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  background: #7847c5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  margin-top: 12px;
+  padding: 12px;
+  background: #29334e;
+  color: white;
+  border: 1px solid #46516d;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.note {
+  color: #b5b9d1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#message {
+  margin-top: 15px;
+  color: #8ce0b0;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #929bb7;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SAQS Dataset Review</h1>
+  <p>Swahili AI Quality Studio</p>
+  <p>Human Evaluation System | Version 1.0</p>
+</header>
+
+<div class="container">
+
+<h2>Reviewer Workspace</h2>
+<p class="note">
+Evaluate AI-generated Swahili responses using the three quality dimensions.
+</p>
+
+<label for="exampleSelect">Select Dataset Example</label>
+
+<select id="exampleSelect">
+  <option value="SAQS-DEMO-001">SAQS-DEMO-001 — Education</option>
+  <option value="SAQS-DEMO-002">SAQS-DEMO-002 — Finance</option>
+  <option value="SAQS-DEMO-003">SAQS-DEMO-003 — Technology</option>
+  <option value="SAQS-DEMO-004">SAQS-DEMO-004 — Health Information</option>
+  <option value="SAQS-DEMO-005">SAQS-DEMO-005 — Everyday Communication</option>
+</select>
+
+<div class="example">
+  <h3 id="exampleTitle">SAQS-DEMO-001</h3>
+  <p><strong>Category:</strong> <span id="category">Education</span></p>
+
+  <p><strong>Question:</strong></p>
+  <p id="question"></p>
+
+  <p><strong>AI Response:</strong></p>
+  <p id="response"></p>
+</div>
+
+<h2>Evaluation Criteria</h2>
+
+<p class="note">
+Use the following scale:
+<br>1 = Poor
+<br>2 = Fair
+<br>3 = Good
+<br>4 = Excellent
+</p>
+
+<div id="criteria"></div>
+
+<label for="comments">Reviewer Comments</label>
+<textarea id="comments" placeholder="Write your evaluation comments here..."></textarea>
+
+<label for="reviewer">Reviewer ID</label>
+<input id="reviewer" placeholder="Enter reviewer ID">
+
+<button class="submit" onclick="submitReview()">
+Submit Evaluation
+</button>
+
+<div id="message"></div>
+
+<button class="secondary" onclick="exportReviews()">
+Download Review Results (JSON)
+</button>
+
+<p class="note">
+Reviews are stored in this browser. Download the JSON results to keep a backup.
+</p>
+
+</div>
+
+<footer>
+© 2026 Swahili AI Quality Studio (SAQS)
+</footer>
+
+<script>
+
+const examples = {
+"SAQS-DEMO-001": {
+category: "Education",
+question: "Unawezaje kumsadia mwanafunzi kuelewa Hesabu?",
+response: "Msaidie kwa kueleza mada hatua kwa hatua, kutumia mifano rahisi na kumpa nafasi ya kuuliza maswali."
+},
+
+"SAQS-DEMO-002": {
+category: "Finance",
+question: "Unawezaje kutunza pesa zako?",
+response: "Unaweza kutunza pesa zako kwa kupanga bajeti, kupunguza matumizi yasiyo ya lazima na kuweka akiba."
+},
+
+"SAQS-DEMO-003": {
+category: "Technology",
+question: "Ninawezaje kubadilisha nywila yangu?",
+response: "Fungua mipangilio ya akaunti yako, tafuta sehemu ya usalama na uchague kubadilisha nywila."
+},
+
+"SAQS-DEMO-004": {
+category: "Health Information",
+question: "Kwa nini ni muhimu kunywa maji?",
+response: "Maji husaidia mwili kufanya kazi zake za kawaida. Mahitaji ya maji hutofautiana kulingana na mtu na mazingira."
+},
+
+"SAQS-DEMO-005": {
+category: "Everyday Communication",
+question: "Ninawezaje kumshukuru mwalimu wangu?",
+response: "Ingiza jibu halisi la AI kutoka kwenye dataset yako kabla ya kufanya tathmini."
+}
+};
+
+const dimensions = [
+"Grammar",
+"Meaning",
+"Naturalness"
+];
+
+let selectedScores = {
+Grammar: 0,
+Meaning: 0,
+Naturalness: 0
+};
+
+const criteria = document.getElementById("criteria");
+
+dimensions.forEach(dimension => {
+  const section = document.createElement("div");
+
+  section.innerHTML = `
+    <label>${dimension}</label>
+    <div class="score">
+      ${[1,2,3,4].map(n =>
+        `<button type="button"
+        data-dimension="${dimension}"
+        data-score="${n}"
+        onclick="setScore('${dimension}',${n},this)">
+        ${n}
+        </button>`
+      ).join("")}
+    </div>
+  `;
+
+  criteria.appendChild(section);
+});
+
+function loadExample() {
+  const id = document.getElementById("exampleSelect").value;
+  const item = examples[id];
+
+  document.getElementById("exampleTitle").textContent = id;
+  document.getElementById("category").textContent = item.category;
+  document.getElementById("question").textContent = item.question;
+  document.getElementById("response").textContent = item.response;
+
+  selectedScores = {
+    Grammar: 0,
+    Meaning: 0,
+    Naturalness: 0
+  };
+
+  document.querySelectorAll(".score button").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  document.getElementById("comments").value = "";
+  document.getElementById("message").textContent = "";
+}
+
+function setScore(dimension, score, button) {
+  selectedScores[dimension] = score;
+
+  document.querySelectorAll(
+    `[data-dimension="${dimension}"]`
+  ).forEach(b => b.classList.remove("selected"));
+
+  button.classList.add("selected");
+}
+
+function submitReview() {
+  const id = document.getElementById("exampleSelect").value;
+  const reviewer = document.getElementById("reviewer").value.trim();
+  const comments = document.getElementById("comments").value.trim();
+
+  if (!reviewer) {
+    alert("Please enter your Reviewer ID.");
+    return;
+  }
+
+  if (Object.values(selectedScores).some(score => score === 0)) {
+    alert("Please score all three evaluation criteria.");
+    return;
+  }
+
+  if (id === "SAQS-DEMO-005") {
+    alert("Please replace the demonstration response with the actual AI response before reviewing.");
+    return;
+  }
+
+  const reviews = JSON.parse(
+    localStorage.getItem("saqs_reviews") || "[]"
+  );
+
+  reviews.push({
+    review_id: "SAQS-REV-" + Date.now(),
+    example_id: id,
+    category: examples[id].category,
+    reviewer_id: reviewer,
+    scores: {...selectedScores},
+    average_score: (
+      Object.values(selectedScores).reduce((a,b) => a+b,0) / 3
+    ).toFixed(2),
+    comments: comments,
+    status: "completed",
+    submitted_at: new Date().toISOString()
+  });
+
+  localStorage.setItem("saqs_reviews", JSON.stringify(reviews));
+
+  document.getElementById("message").textContent =
+    "Evaluation submitted and saved successfully!";
+
+  loadExample();
+}
+
+function exportReviews() {
+  const reviews = localStorage.getItem("saqs_reviews") || "[]";
+
+  const blob = new Blob([reviews], {
+    type: "application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "saqs-review-results.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("exampleSelect")
+.addEventListener("change", loadExample);
+
+loadExample();
+
+</script>
+
+</body>
+</html>
