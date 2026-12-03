@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SAQS Swahili AI evaluation dataset dashboard.">
+<title>SAQS | Dataset Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:#edf0ff;
+ font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+ padding:35px 18px;text-align:center;
+ background:linear-gradient(135deg,#171d3b,#432078)
+}
+header h1{margin:0;font-size:29px}
+header p{color:#d8d3f5}
+main{max-width:950px;margin:30px auto;padding:0 16px}
+.panel{
+ background:#151c31;border:1px solid #303b5c;
+ padding:20px;border-radius:12px;margin-bottom:20px
+}
+h2{color:#b9a4ff}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+.stat{
+ background:#202644;padding:15px;border-radius:9px
+}
+.stat strong{display:block;font-size:26px;color:#c6b3ff}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+input,select{
+ background:#10182b;color:white;border:1px solid #465274;
+ padding:12px;border-radius:7px;flex:1;min-width:140px
+}
+.example{
+ background:#202644;border:1px solid #394568;
+ border-radius:10px;padding:17px;margin-top:14px
+}
+.example h3{color:#d4c7ff;margin-top:0}
+.meta{color:#b8c1d8;font-size:13px}
+.status{
+ display:inline-block;background:#51401d;color:#ffe0a0;
+ padding:4px 9px;border-radius:20px;font-size:12px
+}
+.question{color:#c5d4ff}
+a{color:#c6b3ff}
+button{
+ background:#7954d8;color:white;border:0;
+ border-radius:7px;padding:11px 15px;cursor:pointer
+}
+footer{text-align:center;padding:25px;color:#aeb7d0}
+@media(max-width:480px){
+ .stats{grid-template-columns:1fr 1fr}
+ header h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SAQS Dataset Dashboard</h1>
+<p>Swahili AI Quality Studio</p>
+<p>Human Evaluation Dataset | Version 1.0</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>Dataset Overview</h2>
+<p>Explore demonstration examples prepared for Swahili AI quality evaluation.</p>
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+Total Examples
+</div>
+<div class="stat">
+<strong id="pending">0</strong>
+Pending Reviews
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Browse Examples</h2>
+<div class="controls">
+<input id="search" type="search" placeholder="Search examples...">
+<select id="category">
+<option value="all">All Categories</option>
+</select>
+</div>
+<div id="results">Loading dataset...</div>
+</section>
+
+<section class="panel">
+<h2>About This Dataset</h2>
+<p>
+These are simulated examples for testing the SAQS evaluation
+process. They are not real customer submissions or verified
+AI-generated outputs.
+</p>
+<p>
+Scores are not assigned until human reviewers evaluate
+each example.
+</p>
+</section>
+
+<p><a href="index.html">← Back to Homepage</a></p>
+<p><a href="evaluation.html">Open Evaluation Engine →</a></p>
+<p><a href="reviewer-guide.html">Read Reviewer Guide →</a></p>
+</main>
+
+<footer>
+<p>© 2026 Swahili AI Quality Studio (SAQS)</p>
+</footer>
+
+<script>
+const results = document.getElementById("results");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+
+let examples = [];
+
+function render(){
+ const term = search.value.toLowerCase();
+ const selected = category.value;
+
+ const filtered = examples.filter(item => {
+  const text = (
+   item.id + " " + item.category + " " +
+   item.question + " " + item.response
+  ).toLowerCase();
+
+  return text.includes(term) &&
+   (selected === "all" || item.category === selected);
+ });
+
+ results.innerHTML = "";
+
+ if(!filtered.length){
+  results.textContent = "No matching examples found.";
+  return;
+ }
+
+ filtered.forEach(item => {
+  const card = document.createElement("article");
+  card.className = "example";
+
+  const heading = document.createElement("h3");
+  heading.textContent = item.id;
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = item.category + " | " + item.language;
+
+  const status = document.createElement("span");
+  status.className = "status";
+  status.textContent = item.review_status;
+
+  const question = document.createElement("p");
+  question.className = "question";
+  question.textContent = "Question: " + item.question;
+
+  const response = document.createElement("p");
+  response.textContent = "AI response: " + item.response;
+
+  card.append(heading, meta, status, question, response);
+  results.appendChild(card);
+ });
+}
+
+fetch("dataset.json")
+ .then(response => {
+  if(!response.ok) throw new Error("Dataset could not be loaded.");
+  return response.json();
+ })
+ .then(data => {
+  examples = data.examples || [];
+
+  document.getElementById("total").textContent = examples.length;
+
+  document.getElementById("pending").textContent =
+   examples.filter(item => item.review_status === "pending").length;
+
+  const categories = [...new Set(examples.map(item => item.category))];
+
+  categories.forEach(name => {
+   const option = document.createElement("option");
+   option.value = name;
+   option.textContent = name;
+   category.appendChild(option);
+  });
+
+  render();
+ })
+ .catch(() => {
+  results.textContent =
+   "Unable to load dataset. Please check dataset.json and try again.";
+ });
+
+search.addEventListener("input", render);
+category.addEventListener("change", render);
+</script>
+
+</body>
+</html>
