@@ -363,11 +363,12 @@ function submitReview() {
 document.getElementById("message").textContent =
     "Evaluation submitted and saved successfully!";
 
-document.getElementById("message").scroll
- IntoView({
-     behaviour:  "smooth",
-   block:  "center"
-  });
+
+document.getElementById("message").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
+
 function exportReviews() {
   const reviews = localStorage.getItem("saqs_reviews") || "[]";
 
