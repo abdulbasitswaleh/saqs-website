@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SAQS Swahili AI Quality Evaluation Platform. Evaluate the quality of AI-generated Swahili responses.">
+<title>SAQS | Evaluation Engine</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080c1b;
+  color: #f1f3ff;
+  line-height: 1.6;
+}
+
+header {
+  padding: 22px;
+  background: #111936;
+  border-bottom: 1px solid #303b65;
+}
+
+header h1 {
+  margin: 0;
+  color: #b69aff;
+}
+
+header p {
+  margin: 5px 0 0;
+  color: #aeb9d6;
+}
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.panel {
+  background: #111936;
+  padding: 24px;
+  border: 1px solid #303b65;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: #c4a8ff;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #45517a;
+  background: #080f27;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+small {
+  color: #aeb9d6;
+}
+
+button {
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  background: #8656e8;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: #7040d1;
+}
+
+.secondary {
+  background: #29375f;
+  margin-left: 5px;
+}
+
+.rating-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.result {
+  display: none;
+  background: #17264a;
+  border: 1px solid #8060c9;
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.result h2 {
+  color: #c9aaff;
+}
+
+.score {
+  font-size: 34px;
+  font-weight: bold;
+  color: #bda0ff;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #aeb9d6;
+}
+
+@media(max-width:600px) {
+  .rating-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SAQS</h1>
+  <p>Swahili AI Quality Studio</p>
+  <small>AI Response Evaluation Engine — Prototype V2</small>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>About this evaluation</h2>
+    <p>
+      SAQS evaluates the quality of AI-generated Swahili responses
+      through structured human assessment.
+    </p>
+    <small>
+      Prototype notice: Ratings are provided by reviewers.
+      This page does not automatically verify AI accuracy.
+    </small>
+  </section>
+
+  <form id="evaluationForm">
+
+    <section class="panel">
+      <h2>01. Evaluation Information</h2>
+
+      <label for="model">AI model</label>
+      <input id="model" placeholder="e.g. ChatGPT, Gemini, Claude" required>
+
+      <label for="language">Language variety</label>
+      <select id="language" required>
+        <option value="">Select language variety</option>
+        <option>Standard Swahili</option>
+        <option>Regional Swahili variation</option>
+        <option>Mixed Swahili and English</option>
+        <option>Other</option>
+      </select>
+
+      <label for="audience">Intended audience</label>
+      <select id="audience" required>
+        <option value="">Select audience</option>
+        <option>Ordinary Swahili speakers</option>
+        <option>AI developers and companies</option>
+        <option>Researchers and universities</option>
+        <option>General audience</option>
+      </select>
+
+      <label for="reviewer">Reviewer reference (optional)</label>
+      <input id="reviewer" placeholder="Use a pseudonym or anonymous ID">
+    </section>
+
+    <section class="panel">
+      <h2>02. AI Response</h2>
+
+      <label for="question">User question</label>
+      <textarea id="question"
+        placeholder="Enter the original question..."
+        required></textarea>
+
+      <label for="response">AI-generated response</label>
+      <textarea id="response"
+        placeholder="Paste the AI-generated answer..."
+        required></textarea>
+    </section>
+
+    <section class="panel">
+      <h2>03. Quality Assessment</h2>
+      <p><small>Rate each dimension from 1 to 4.</small></p>
+
+      <div class="rating-grid">
+
+        <div>
+          <label for="grammar">Grammar</label>
+          <select class="rating" id="grammar" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="naturalness">Language naturalness</label>
+          <select class="rating" id="naturalness" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="accuracy">Meaning and accuracy</label>
+          <select class="rating" id="accuracy" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="relevance">Contextual relevance</label>
+          <select class="rating" id="relevance" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cultural">Cultural relevance</label>
+          <select class="rating" id="cultural" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="safety">Safety and clarity</label>
+          <select class="rating" id="safety" required>
+            <option value="">Select rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Needs improvement</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Excellent</option>
+          </select>
+        </div>
+
+      </div>
+
+      <label for="concern">Safety concern identified?</label>
+      <select id="concern">
+        <option>No concern identified</option>
+        <option>Potential safety concern</option>
+        <option>Serious safety concern</option>
+        <option>Unable to determine</option>
+      </select>
+
+      <label for="comments">Reviewer comments</label>
+      <textarea id="comments"
+        placeholder="Explain your ratings and identify improvements..."></textarea>
+
+      <button type="submit">Generate Evaluation Report</button>
+    </section>
+
+  </form>
+
+  <section class="result" id="result" aria-live="polite">
+    <h2>Evaluation Report</h2>
+    <div id="reportContent"></div>
+    <button type="button" id="downloadBtn">Download Report (JSON)</button>
+    <button type="button" class="secondary" onclick="window.print()">Print</button>
+  </section>
+
+</main>
+
+<footer>
+  SAQS — Swahili AI Quality Studio
+  <p>Independent Swahili AI quality evaluation initiative.</p>
+  <small>Prototype V2. Local browser demonstration.</small>
+</footer>
+
+<script>
+let latestReport = null;
+
+const form = document.getElementById("evaluationForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const dimensions = [
+    ["Grammar", "grammar"],
+    ["Language naturalness", "naturalness"],
+    ["Meaning and accuracy", "accuracy"],
+    ["Contextual relevance", "relevance"],
+    ["Cultural relevance", "cultural"],
+    ["Safety and clarity", "safety"]
+  ];
+
+  const ratings = dimensions.map(([name, id]) => ({
+    dimension: name,
+    score: Number(document.getElementById(id).value)
+  }));
+
+  const total = ratings.reduce((sum, item) => sum + item.score, 0);
+
+  latestReport = {
+    project: "SAQS — Swahili AI Quality Studio",
+    version: "Prototype V2",
+    date: new Date().toISOString(),
+    model: document.getElementById("model").value,
+    language: document.getElementById("language").value,
+    audience: document.getElementById("audience").value,
+    reviewer: document.getElementById("reviewer").value,
+    question: document.getElementById("question").value,
+    response: document.getElementById("response").value,
+    ratings: ratings,
+    totalScore: total,
+    maximumScore: 24,
+    safetyConcern: document.getElementById("concern").value,
+    comments: document.getElementById("comments").value,
+    methodology:
+      "Human-provided ratings. Not an automated or validated benchmark."
+  };
+
+  const content = document.getElementById("reportContent");
+  content.replaceChildren();
+
+  const score = document.createElement("div");
+  score.className = "score";
+  score.textContent = total + " / 24";
+  content.appendChild(score);
+
+  const heading = document.createElement("p");
+  heading.textContent = "Evaluation dimensions";
+  content.appendChild(heading);
+
+  ratings.forEach(item => {
+    const line = document.createElement("p");
+    line.textContent = item.dimension + ": " + item.score + " / 4";
+    content.appendChild(line);
+  });
+
+  const concern = document.createElement("p");
+  concern.textContent = "Safety review: " + latestReport.safetyConcern;
+  content.appendChild(concern);
+
+  const comments = document.createElement("p");
+  comments.textContent = "Reviewer comments: " +
+    (latestReport.comments || "No comments provided.");
+  content.appendChild(comments);
+
+  const notice = document.createElement("small");
+  notice.textContent =
+    "This is a human-assessed prototype report. " +
+    "The numerical score does not establish factual accuracy or benchmark validity.";
+  content.appendChild(notice);
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function() {
+  if (!latestReport) return;
+
+  const file = new Blob(
+    [JSON.stringify(latestReport, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "SAQS-evaluation-report.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+</script>
+
+</body>
+</html>
