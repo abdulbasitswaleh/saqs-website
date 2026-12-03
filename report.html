@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAQS Client Evaluation Report</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090f20;
+  color: #eef0ff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(120deg,#211d46,#492078);
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+header h1 { font-size: 27px; }
+
+header p { color: #d0c9ef; }
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  background: #171e35;
+  border: 1px solid #29314c;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+h2 { color: #bba5ff; }
+
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  background: #202943;
+  color: white;
+  border: 1px solid #394361;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  background: #7847c5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 17px;
+  margin: 8px 5px 8px 0;
+  cursor: pointer;
+}
+
+.secondary { background: #303b58; }
+
+.report {
+  background: #202943;
+  padding: 18px;
+  border-radius: 9px;
+  margin: 16px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 12px;
+}
+
+.metric {
+  background: #171e35;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.metric h3 {
+  color: #c2aaff;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.metric p {
+  color: #b9c1d8;
+  margin: 0;
+  font-size: 13px;
+}
+
+.note {
+  color: #aeb6d0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #929bb7;
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media print {
+  body {
+    background: white;
+    color: #182033;
+    padding: 0;
+  }
+
+  header, .container {
+    background: white;
+    color: #182033;
+    border: 1px solid #ddd;
+  }
+
+  header p, .note { color: #444; }
+  h2, .metric h3 { color: #51318a; }
+
+  .report, .metric {
+    background: #f4f2fa;
+    color: #182033;
+    border: 1px solid #ddd;
+  }
+
+  .actions, .no-print { display: none !important; }
+
+  input, textarea, select {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SAQS</h1>
+  <p>Swahili AI Quality Studio</p>
+  <h2>AI Quality Evaluation Report</h2>
+  <p>Professional Evaluation Report | Version 1.0</p>
+</header>
+
+<div class="container">
+
+<h2>1. Client Information</h2>
+
+<label for="client">Client / Organization</label>
+<input id="client" placeholder="Enter client or organization name">
+
+<label for="project">Project Name</label>
+<input id="project" placeholder="Enter project name">
+
+<label for="language">Language Evaluated</label>
+<select id="language">
+  <option>Swahili</option>
+  <option>English</option>
+  <option>Other</option>
+</select>
+
+<div class="actions">
+  <button onclick="generateReport()">Generate Report</button>
+  <button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div id="reportContent">
+
+<div class="report">
+  <h2>2. Evaluation Overview</h2>
+  <p id="reportDate">Report date: Not generated</p>
+  <p id="overview">Generate a report to display evaluation statistics.</p>
+</div>
+
+<div class="report">
+  <h2>3. Quality Performance</h2>
+
+  <div class="grid">
+    <div class="metric">
+      <h3 id="grammar">--</h3>
+      <p>Grammar / 4</p>
+    </div>
+
+    <div class="metric">
+      <h3 id="meaning">--</h3>
+      <p>Meaning / 4</p>
+    </div>
+
+    <div class="metric">
+      <h3 id="naturalness">--</h3>
+      <p>Naturalness / 4</p>
+    </div>
+
+    <div class="metric">
+      <h3 id="overall">--</h3>
+      <p>Overall Score / 4</p>
+    </div>
+  </div>
+</div>
+
+<div class="report">
+  <h2>4. Evaluation Findings</h2>
+  <p id="findings">Evaluation findings will appear here.</p>
+</div>
+
+<div class="report">
+  <h2>5. Recommendations</h2>
+  <textarea id="recommendations"
+    placeholder="Enter evidence-based recommendations for improving the AI responses..."></textarea>
+</div>
+
+<div class="report">
+  <h2>6. Evaluation Summary</h2>
+  <p id="summary">No report generated yet.</p>
+  <p class="note">
+    Results are based on the available browser-stored evaluation records.
+  </p>
+</div>
+
+</div>
+
+<footer>
+© 2026 Swahili AI Quality Studio (SAQS)
+</footer>
+
+</div>
+
+<script>
+
+function getReviews() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("saqs_reviews") || "[]"
+    );
+
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function generateReport() {
+
+  const reviews = getReviews();
+
+  const valid = reviews.filter(r =>
+    r.scores &&
+    ["Grammar","Meaning","Naturalness"].every(key =>
+      Number.isFinite(Number(r.scores[key])) &&
+      Number(r.scores[key]) >= 1 &&
+      Number(r.scores[key]) <= 4
+    )
+  );
+
+  if (!valid.length) {
+    alert("No valid evaluation records found.");
+    return;
+  }
+
+  const client =
+    document.getElementById("client").value.trim();
+
+  const project =
+    document.getElementById("project").value.trim();
+
+  if (!client || !project) {
+    alert("Please enter the client name and project name.");
+    return;
+  }
+
+  const avg = key =>
+    valid.reduce((sum,r) =>
+      sum + Number(r.scores[key]),0
+    ) / valid.length;
+
+  const grammar = avg("Grammar");
+  const meaning = avg("Meaning");
+  const naturalness = avg("Naturalness");
+
+  const overall =
+    (grammar + meaning + naturalness) / 3;
+
+  document.getElementById("grammar").textContent =
+    grammar.toFixed(2);
+
+  document.getElementById("meaning").textContent =
+    meaning.toFixed(2);
+
+  document.getElementById("naturalness").textContent =
+    naturalness.toFixed(2);
+
+  document.getElementById("overall").textContent =
+    overall.toFixed(2);
+
+  const language =
+    document.getElementById("language").value;
+
+  document.getElementById("reportDate").textContent =
+    "Report date: " + new Date().toLocaleDateString();
+
+  document.getElementById("overview").textContent =
+    "Client: " + client +
+    " | Project: " + project +
+    " | Language: " + language;
+
+  document.getElementById("findings").textContent =
+    "The evaluation contains " + valid.length +
+    " valid reviews. Average Grammar: " +
+    grammar.toFixed(2) + "/4. Average Meaning: " +
+    meaning.toFixed(2) + "/4. Average Naturalness: " +
+    naturalness.toFixed(2) + "/4.";
+
+  document.getElementById("summary").textContent =
+    "The overall average evaluation score is " +
+    overall.toFixed(2) + " out of 4.00, based on " +
+    valid.length + " evaluation records. This report " +
+    "describes the available evaluation sample and should " +
+    "not be interpreted as a complete model-wide quality assessment.";
+
+  document.getElementById("reportContent").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+</script>
+
+</body>
+</html>
