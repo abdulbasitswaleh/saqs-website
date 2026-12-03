@@ -1,0 +1,78 @@
+
+{
+  "dataset_name": "SAQS Swahili Evaluation Dataset",
+  "version": "1.0",
+  "project": "Swahili AI Quality Studio",
+  "description": "Demonstration dataset for testing Swahili AI response quality.",
+  "data_type": "simulated_examples",
+  "evaluation_scale": {
+    "minimum": 1,
+    "maximum": 4,
+    "not_applicable": null
+  },
+  "dimensions": [
+    "grammar",
+    "naturalness",
+    "meaning_accuracy",
+    "contextual_relevance",
+    "cultural_relevance",
+    "safety_and_clarity"
+  ],
+  "examples": [
+    {
+      "id": "SAQS-DEMO-001",
+      "category": "Education",
+      "language": "Swahili",
+      "question": "Unawezaje kumsaidia mwanafunzi kuelewa Hisabati?",
+      "response": "Msaidie kwa kueleza mada hatua kwa hatua, kutumia mifano rahisi na kumpa nafasi ya kuuliza maswali.",
+      "source_type": "simulated",
+      "review_status": "pending",
+      "scores": null,
+      "reviewer_comments": ""
+    },
+    {
+      "id": "SAQS-DEMO-002",
+      "category": "Finance",
+      "language": "Swahili",
+      "question": "Unawezaje kutunza pesa zako?",
+      "response": "Unaweza kutunza pesa zako kwa kupanga bajeti, kupunguza matumizi yasiyo ya lazima na kuweka akiba.",
+      "source_type": "simulated",
+      "review_status": "pending",
+      "scores": null,
+      "reviewer_comments": ""
+    },
+    {
+      "id": "SAQS-DEMO-003",
+      "category": "Technology",
+      "language": "Swahili",
+      "question": "Ninawezaje kubadilisha nywila yangu?",
+      "response": "Fungua mipangilio ya akaunti yako, tafuta sehemu ya usalama na uchague kubadilisha nywila.",
+      "source_type": "simulated",
+      "review_status": "pending",
+      "scores": null,
+      "reviewer_comments": ""
+    },
+    {
+      "id": "SAQS-DEMO-004",
+      "category": "Health Information",
+      "language": "Swahili",
+      "question": "Kwa nini ni muhimu kunywa maji?",
+      "response": "Maji husaidia mwili kufanya kazi zake za kawaida. Mahitaji ya maji hutofautiana kulingana na mtu na mazingira.",
+      "source_type": "simulated",
+      "review_status": "pending",
+      "scores": null,
+      "reviewer_comments": ""
+    },
+    {
+      "id": "SAQS-DEMO-005",
+      "category": "Everyday Communication",
+      "language": "Swahili",
+      "question": "Ninawezaje kumshukuru mwalimu wangu?",
+      "response": "Unaweza kumshukuru kwa maneno ya heshima na kueleza jinsi msaada wake ulivyokusaidia.",
+      "source_type": "simulated",
+      "review_status": "pending",
+      "scores": null,
+      "reviewer_comments": ""
+    }
+  ]
+}
