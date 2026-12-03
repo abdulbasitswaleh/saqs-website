@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAQS Evaluation Results</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #090f20;
+  color: #eef0ff;
+}
+
+header {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(120deg,#211d46,#492078);
+  border-radius: 12px;
+}
+
+header h1 {
+  font-size: 25px;
+}
+
+header p {
+  color: #c8c5e8;
+}
+
+.container {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 22px;
+  background: #171e35;
+  border: 1px solid #29314c;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #bba5ff;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #202943;
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.stat h3 {
+  color: #bba5ff;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.stat p {
+  margin: 0;
+  color: #c4c9dd;
+  font-size: 13px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #394361;
+  font-size: 13px;
+}
+
+th {
+  color: #bba5ff;
+  background: #202943;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.score-card {
+  background: #202943;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 9px;
+}
+
+.score-card h3 {
+  margin-top: 0;
+  color: #bba5ff;
+}
+
+button {
+  padding: 12px 16px;
+  background: #7847c5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+
+.secondary {
+  background: #29334e;
+  border: 1px solid #46516d;
+}
+
+.note {
+  color: #aeb6d0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#empty {
+  padding: 25px;
+  text-align: center;
+  background: #202943;
+  border-radius: 9px;
+  color: #c4c9dd;
+}
+
+footer {
+  text-align: center;
+  color: #929bb7;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SAQS Evaluation Results</h1>
+  <p>Swahili AI Quality Studio</p>
+  <p>Quality Analytics Dashboard | Version 1.0</p>
+</header>
+
+<div class="container">
+
+<h2>Evaluation Overview</h2>
+
+<p class="note">
+Review the quality scores and submitted evaluations.
+</p>
+
+<div class="stats">
+
+  <div class="stat">
+    <h3 id="total">0</h3>
+    <p>Total Evaluations</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="grammar">0.00</h3>
+    <p>Average Grammar</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="meaning">0.00</h3>
+    <p>Average Meaning</p>
+  </div>
+
+  <div class="stat">
+    <h3 id="naturalness">0.00</h3>
+    <p>Average Naturalness</p>
+  </div>
+
+</div>
+
+<h2>Overall Quality Score</h2>
+
+<div class="score-card">
+  <h3 id="overall">0.00 / 4.00</h3>
+  <p class="note">Average across all three evaluation dimensions and submitted reviews.</p>
+</div>
+
+<h2>Evaluation Records</h2>
+
+<button onclick="loadResults()">Refresh Results</button>
+
+<button class="secondary" onclick="exportResults()">
+Download Results JSON
+</button>
+
+<div id="empty">
+No evaluations found yet. Submit an evaluation through the SAQS Review System first.
+</div>
+
+<div class="table-wrap">
+<table id="resultsTable" hidden>
+<thead>
+<tr>
+<th>Example ID</th>
+<th>Reviewer</th>
+<th>Grammar</th>
+<th>Meaning</th>
+<th>Naturalness</th>
+<th>Average</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="resultsBody"></tbody>
+</table>
+</div>
+
+<h2>Evaluation Summary</h2>
+
+<div class="score-card">
+  <p id="summary">No evaluation data available.</p>
+</div>
+
+<p class="note">
+Data source: SAQS browser-based evaluation records.
+</p>
+
+</div>
+
+<footer>
+© 2026 Swahili AI Quality Studio (SAQS)
+</footer>
+
+<script>
+
+function getReviews() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("saqs_reviews") || "[]"
+    );
+
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function average(values) {
+  if (!values.length) return 0;
+
+  return values.reduce((a,b) => a+b,0) / values.length;
+}
+
+function loadResults() {
+
+  const reviews = getReviews();
+
+  const valid = reviews.filter(r =>
+    r.scores &&
+    ["Grammar","Meaning","Naturalness"].every(
+      key => Number.isFinite(Number(r.scores[key])) &&
+      Number(r.scores[key]) >= 1 &&
+      Number(r.scores[key]) <= 4
+    )
+  );
+
+  document.getElementById("total").textContent =
+    valid.length;
+
+  if (!valid.length) {
+
+    document.getElementById("grammar").textContent = "0.00";
+    document.getElementById("meaning").textContent = "0.00";
+    document.getElementById("naturalness").textContent = "0.00";
+    document.getElementById("overall").textContent = "0.00 / 4.00";
+
+    document.getElementById("empty").hidden = false;
+    document.getElementById("resultsTable").hidden = true;
+    document.getElementById("summary").textContent =
+      "No valid evaluation records available.";
+
+    return;
+  }
+
+  document.getElementById("empty").hidden = true;
+  document.getElementById("resultsTable").hidden = false;
+
+  const grammarScores = valid.map(r => Number(r.scores.Grammar));
+  const meaningScores = valid.map(r => Number(r.scores.Meaning));
+  const naturalnessScores = valid.map(r => Number(r.scores.Naturalness));
+
+  const g = average(grammarScores);
+  const m = average(meaningScores);
+  const n = average(naturalnessScores);
+
+  const overall = average([g,m,n]);
+
+  document.getElementById("grammar").textContent = g.toFixed(2);
+  document.getElementById("meaning").textContent = m.toFixed(2);
+  document.getElementById("naturalness").textContent = n.toFixed(2);
+  document.getElementById("overall").textContent =
+    overall.toFixed(2) + " / 4.00";
+
+  const body = document.getElementById("resultsBody");
+  body.replaceChildren();
+
+  valid.forEach(r => {
+
+    const tr = document.createElement("tr");
+
+    const values = [
+      r.example_id,
+      r.reviewer_id,
+      r.scores.Grammar,
+      r.scores.Meaning,
+      r.scores.Naturalness,
+      average([
+        Number(r.scores.Grammar),
+        Number(r.scores.Meaning),
+        Number(r.scores.Naturalness)
+      ]).toFixed(2),
+      r.status
+    ];
+
+    values.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value ?? "";
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+
+  document.getElementById("summary").textContent =
+    "A total of " + valid.length +
+    " valid evaluations have been recorded. " +
+    "The overall average quality score is " +
+    overall.toFixed(2) + " out of 4.00.";
+}
+
+function exportResults() {
+
+  const reviews = getReviews();
+
+  if (!reviews.length) {
+    alert("No evaluation records available to export.");
+    return;
+  }
+
+  const blob = new Blob(
+    [JSON.stringify(reviews,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "saqs-evaluation-results.json";
+
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+loadResults();
+
+</script>
+
+</body>
+</html>
