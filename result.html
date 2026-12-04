@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAQS | Results Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #f1f5f9;
+  padding: 24px;
+}
+.container { max-width: 950px; margin: auto; }
+header { margin-bottom: 30px; }
+h1 { color: #a78bfa; }
+.subtitle { color: #94a3b8; }
+.card {
+  background: #151d33;
+  border: 1px solid #303b59;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+}
+.stat-number {
+  font-size: 28px;
+  font-weight: bold;
+  color: #a78bfa;
+  margin-top: 10px;
+}
+label { display:block; margin: 12px 0 6px; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #475569;
+  background: #0b1020;
+  color: white;
+}
+button {
+  background: #7c3aed;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 7px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+button:hover { background: #6d28d9; }
+.result { color: #c4b5fd; white-space: pre-wrap; }
+footer { color: #94a3b8; margin-top: 30px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>SAQS Dashboard</h1>
+<p class="subtitle">Swahili AI Quality Studio — Evaluation Results</p>
+</header>
+
+<div class="stats">
+<div class="card">
+Quality Dimensions
+<div class="stat-number">3</div>
+</div>
+<div class="card">
+Evaluation System
+<div class="stat-number">Active</div>
+</div>
+<div class="card">
+Report Generation
+<div class="stat-number">Ready</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Submit Evaluation Results</h2>
+
+<label for="record">Evaluation ID</label>
+<input id="record" placeholder="e.g. SAQS-001">
+
+<label for="grammar">Grammar Score (0–5)</label>
+<input id="grammar" type="number" min="0" max="5">
+
+<label for="meaning">Meaning Score (0–5)</label>
+<input id="meaning" type="number" min="0" max="5">
+
+<label for="naturalness">Naturalness Score (0–5)</label>
+<input id="naturalness" type="number" min="0" max="5">
+
+<label for="notes">Reviewer Notes</label>
+<textarea id="notes" rows="4"></textarea>
+
+<button onclick="generateReport()">Generate Report</button>
+
+<div id="output" class="result"></div>
+<button onclick="downloadReport()">Download Report</button>
+</div>
+
+<footer>
+© 2026 SAQS — Swahili AI Quality Studio
+</footer>
+</div>
+
+<script>
+let report = null;
+
+function generateReport() {
+  const id = document.getElementById("record").value.trim();
+  const grammar = Number(document.getElementById("grammar").value);
+  const meaning = Number(document.getElementById("meaning").value);
+  const naturalness = Number(document.getElementById("naturalness").value);
+  const notes = document.getElementById("notes").value.trim();
+
+  const scores = [
+    document.getElementById("grammar").value,
+    document.getElementById("meaning").value,
+    document.getElementById("naturalness").value
+  ];
+
+  if (!id || scores.some(s => s === "" || Number(s) < 0 || Number(s) > 5)) {
+    alert("Please enter an ID and all three scores between 0 and 5.");
+    return;
+  }
+
+  const average = ((grammar + meaning + naturalness) / 3).toFixed(2);
+
+  report = {
+    project: "SAQS",
+    evaluation_id: id,
+    scores: { grammar, meaning, naturalness },
+    average_score: Number(average),
+    reviewer_notes: notes,
+    generated_at: new Date().toISOString()
+  };
+
+  document.getElementById("output").textContent =
+    "Evaluation ID: " + id +
+    "\nAverage Score: " + average + "/5" +
+    "\nStatus: Report generated successfully.";
+}
+
+function downloadReport() {
+  if (!report) {
+    alert("Generate a report first.");
+    return;
+  }
+
+  const blob = new Blob(
+    [JSON.stringify(report, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "saqs-evaluation-report.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
