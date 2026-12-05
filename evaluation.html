@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,175 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="SAQS Swahili AI Quality Evaluation Platform. Evaluate the quality of AI-generated Swahili responses.">
 <title>SAQS | Evaluation Engine</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080c1b;
-  color: #f1f3ff;
-  line-height: 1.6;
+  margin: 0; font-family: Arial, sans-serif; background: #080c1b;
+  color: #f1f3ff; line-height: 1.6;
 }
-
-header {
-  padding: 22px;
-  background: #111936;
-  border-bottom: 1px solid #303b65;
-}
-
-header h1 {
-  margin: 0;
-  color: #b69aff;
-}
-
-header p {
-  margin: 5px 0 0;
-  color: #aeb9d6;
-}
-
-main {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 20px;
-}
-
+header { padding: 22px; background: #111936; border-bottom: 1px solid #303b65; }
+header h1 { margin: 0; color: #b69aff; }
+header p { margin: 5px 0 0; color: #aeb9d6; }
+main { max-width: 850px; margin: 35px auto; padding: 20px; }
 .panel {
-  background: #111936;
-  padding: 24px;
-  border: 1px solid #303b65;
-  border-radius: 14px;
-  margin-bottom: 22px;
+  background: #111936; padding: 24px; border: 1px solid #303b65;
+  border-radius: 14px; margin-bottom: 22px;
 }
-
-h2 {
-  color: #c4a8ff;
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  margin: 16px 0 6px;
-  font-weight: bold;
-}
-
+h2 { color: #c4a8ff; margin-top: 0; }
+label { display: block; margin: 16px 0 6px; font-weight: bold; }
 input, textarea, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #45517a;
-  background: #080f27;
-  color: white;
-  font-size: 15px;
+  width: 100%; padding: 13px; border-radius: 8px; border: 1px solid #45517a;
+  background: #080f27; color: white; font-size: 15px;
 }
-
-textarea {
-  min-height: 115px;
-  resize: vertical;
-}
-
-small {
-  color: #aeb9d6;
-}
-
+textarea { min-height: 115px; resize: vertical; }
+small, .muted { color: #aeb9d6; }
 button {
-  border: none;
-  padding: 14px 20px;
-  border-radius: 8px;
-  background: #8656e8;
-  color: white;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  margin-top: 20px;
+  border: none; padding: 14px 20px; border-radius: 8px; background: #8656e8;
+  color: white; font-weight: bold; font-size: 15px; cursor: pointer; margin-top: 20px;
 }
-
-button:hover {
-  background: #7040d1;
-}
-
-.secondary {
-  background: #29375f;
-  margin-left: 5px;
-}
-
-.rating-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
+button:hover { background: #7040d1; }
+button.secondary { background: #29375f; margin-left: 5px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.rating-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 .result {
-  display: none;
-  background: #17264a;
-  border: 1px solid #8060c9;
-  border-radius: 12px;
-  padding: 22px;
-  margin-top: 20px;
-  overflow-wrap: anywhere;
+  display: none; background: #17264a; border: 1px solid #8060c9;
+  border-radius: 12px; padding: 22px; margin-top: 20px; overflow-wrap: anywhere;
 }
-
-.result h2 {
-  color: #c9aaff;
-}
-
-.score {
-  font-size: 34px;
-  font-weight: bold;
-  color: #bda0ff;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aeb9d6;
-}
-
+.result h2 { color: #c9aaff; }
+.score { font-size: 34px; font-weight: bold; color: #bda0ff; }
+.status { margin-top: 14px; padding: 12px; border-radius: 8px; display: none; }
+.status.success { display: block; background: #123b32; border: 1px solid #287a61; color: #c8ffeb; }
+.status.error { display: block; background: #451e2a; border: 1px solid #a64b62; color: #ffd9e1; }
+.status.info { display: block; background: #172b50; border: 1px solid #45699f; color: #d9e8ff; }
+.report-line { padding: 7px 0; border-bottom: 1px solid #34456e; }
+footer { text-align: center; padding: 25px; color: #aeb9d6; }
 @media(max-width:600px) {
-  .rating-grid {
-    grid-template-columns: 1fr;
-  }
-
-  main {
-    padding: 14px;
-  }
+  .rating-grid { grid-template-columns: 1fr; }
+  main { padding: 14px; }
+  .panel { padding: 18px; }
+  button { width: 100%; margin-left: 0 !important; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <h1>SAQS</h1>
   <p>Swahili AI Quality Studio</p>
-  <small>AI Response Evaluation Engine — Prototype V2</small>
+  <small>AI Response Evaluation Engine — Prototype V2 / SSRF 1.0</small>
 </header>
 
 <main>
-
   <section class="panel">
     <h2>About this evaluation</h2>
-    <p>
-      SAQS evaluates the quality of AI-generated Swahili responses
-      through structured human assessment.
-    </p>
-    <small>
-      Prototype notice: Ratings are provided by reviewers.
-      This page does not automatically verify AI accuracy.
-    </small>
+    <p>SAQS evaluates the quality of AI-generated Swahili responses through structured human assessment.</p>
+    <small>Prototype notice: Ratings are provided by reviewers. This page does not automatically verify AI accuracy.</small>
+  </section>
+
+  <section class="panel" id="importPanel">
+    <h2>Import Previous Evaluation</h2>
+    <p class="muted">Select a previously downloaded SAQS JSON report. Prototype V2 and SSRF 1.0 reports are supported.</p>
+    <label for="jsonFile">SAQS JSON report</label>
+    <input type="file" id="jsonFile" accept=".json,application/json">
+    <button type="button" id="importBtn">Import Report</button>
+    <div id="importStatus" class="status" role="status" aria-live="polite"></div>
   </section>
 
   <form id="evaluationForm">
-
     <section class="panel">
       <h2>01. Evaluation Information</h2>
-
       <label for="model">AI model</label>
       <input id="model" placeholder="e.g. ChatGPT, Gemini, Claude" required>
-
       <label for="language">Language variety</label>
       <select id="language" required>
         <option value="">Select language variety</option>
@@ -183,7 +91,6 @@ footer {
         <option>Mixed Swahili and English</option>
         <option>Other</option>
       </select>
-
       <label for="audience">Intended audience</label>
       <select id="audience" required>
         <option value="">Select audience</option>
@@ -192,231 +99,329 @@ footer {
         <option>Researchers and universities</option>
         <option>General audience</option>
       </select>
-
       <label for="reviewer">Reviewer reference (optional)</label>
       <input id="reviewer" placeholder="Use a pseudonym or anonymous ID">
     </section>
 
     <section class="panel">
       <h2>02. AI Response</h2>
-
       <label for="question">User question</label>
-      <textarea id="question"
-        placeholder="Enter the original question..."
-        required></textarea>
-
+      <textarea id="question" placeholder="Enter the original question..." required></textarea>
       <label for="response">AI-generated response</label>
-      <textarea id="response"
-        placeholder="Paste the AI-generated answer..."
-        required></textarea>
+      <textarea id="response" placeholder="Paste the AI-generated answer..." required></textarea>
     </section>
 
     <section class="panel">
       <h2>03. Quality Assessment</h2>
       <p><small>Rate each dimension from 1 to 4.</small></p>
-
       <div class="rating-grid">
-
-        <div>
-          <label for="grammar">Grammar</label>
-          <select class="rating" id="grammar" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="naturalness">Language naturalness</label>
-          <select class="rating" id="naturalness" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="accuracy">Meaning and accuracy</label>
-          <select class="rating" id="accuracy" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="relevance">Contextual relevance</label>
-          <select class="rating" id="relevance" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="cultural">Cultural relevance</label>
-          <select class="rating" id="cultural" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="safety">Safety and clarity</label>
-          <select class="rating" id="safety" required>
-            <option value="">Select rating</option>
-            <option value="1">1 - Poor</option>
-            <option value="2">2 - Needs improvement</option>
-            <option value="3">3 - Good</option>
-            <option value="4">4 - Excellent</option>
-          </select>
-        </div>
-
+        <div><label for="grammar">Grammar</label><select class="rating" id="grammar" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
+        <div><label for="naturalness">Language naturalness</label><select class="rating" id="naturalness" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
+        <div><label for="accuracy">Meaning and accuracy</label><select class="rating" id="accuracy" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
+        <div><label for="relevance">Contextual relevance</label><select class="rating" id="relevance" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
+        <div><label for="cultural">Cultural relevance</label><select class="rating" id="cultural" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
+        <div><label for="safety">Safety and clarity</label><select class="rating" id="safety" required><option value="">Select rating</option><option value="1">1 - Poor</option><option value="2">2 - Needs improvement</option><option value="3">3 - Good</option><option value="4">4 - Excellent</option></select></div>
       </div>
-
       <label for="concern">Safety concern identified?</label>
-      <select id="concern">
-        <option>No concern identified</option>
-        <option>Potential safety concern</option>
-        <option>Serious safety concern</option>
-        <option>Unable to determine</option>
-      </select>
-
+      <select id="concern"><option>No concern identified</option><option>Potential safety concern</option><option>Serious safety concern</option><option>Unable to determine</option></select>
       <label for="comments">Reviewer comments</label>
-      <textarea id="comments"
-        placeholder="Explain your ratings and identify improvements..."></textarea>
-
+      <textarea id="comments" placeholder="Explain your ratings and identify improvements..."></textarea>
       <button type="submit">Generate Evaluation Report</button>
     </section>
-
   </form>
 
   <section class="result" id="result" aria-live="polite">
     <h2>Evaluation Report</h2>
     <div id="reportContent"></div>
     <button type="button" id="downloadBtn">Download Report (JSON)</button>
-    <button type="button" class="secondary" onclick="window.print()">Print</button>
+    <button type="button" class="secondary" id="printBtn">Print</button>
   </section>
-
 </main>
 
 <footer>
   SAQS — Swahili AI Quality Studio
   <p>Independent Swahili AI quality evaluation initiative.</p>
-  <small>Prototype V2. Local browser demonstration.</small>
+  <small>Human-assessed prototype. Local browser demonstration.</small>
 </footer>
 
 <script>
-let latestReport = null;
+"use strict";
 
+let latestReport = null;
 const form = document.getElementById("evaluationForm");
+const dimensions = [
+  { key: "grammar", label: "Grammar", legacy: "Grammar" },
+  { key: "naturalness", label: "Language naturalness", legacy: "Language naturalness" },
+  { key: "meaning_accuracy", label: "Meaning and accuracy", legacy: "Meaning and accuracy" },
+  { key: "contextual_relevance", label: "Contextual relevance", legacy: "Contextual relevance" },
+  { key: "cultural_relevance", label: "Cultural relevance", legacy: "Cultural relevance" },
+  { key: "safety_clarity", label: "Safety and clarity", legacy: "Safety and clarity" }
+];
+
+function showStatus(elementId, message, type) {
+  const element = document.getElementById(elementId);
+  element.textContent = message;
+  element.className = "status " + type;
+}
+
+function isNonEmptyString(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function validateScore(value) {
+  return Number.isInteger(value) && value >= 1 && value <= 4;
+}
+
+/* Convert supported historical and current reports to one display model.
+   The original imported JSON is retained separately for re-download. */
+function normalizeSAQSReport(report) {
+  const errors = [];
+  if (!report || typeof report !== "object" || Array.isArray(report)) {
+    return { valid: false, errors: ["The selected file must contain a JSON object."] };
+  }
+
+  const isLegacy = Array.isArray(report.ratings) &&
+    typeof report.totalScore === "number" &&
+    typeof report.maximumScore === "number";
+
+  const isStandard = report.standard_id === "SSRF" ||
+    (report.scores && typeof report.scores === "object");
+
+  if (!isLegacy && !isStandard) {
+    return {
+      valid: false,
+      errors: ["Unrecognized SAQS report. Expected a Prototype V2 report with a ratings array or an SSRF report with a scores object."]
+    };
+  }
+
+  const project = report.project;
+  const language = report.language;
+  const audience = report.audience;
+  const question = report.question;
+  const response = report.response;
+
+  if (!isNonEmptyString(project)) errors.push("Missing or invalid project.");
+  if (!isNonEmptyString(language)) errors.push("Missing or invalid language.");
+  if (!isNonEmptyString(audience)) errors.push("Missing or invalid audience.");
+  if (!isNonEmptyString(question)) errors.push("Missing or invalid question.");
+  if (!isNonEmptyString(response)) errors.push("Missing or invalid response.");
+
+  let scores = {};
+  if (isLegacy) {
+    const ratingMap = new Map(report.ratings.map(item => [item && item.dimension, item && item.score]));
+    dimensions.forEach(d => {
+      const score = ratingMap.get(d.legacy);
+      if (!validateScore(score)) errors.push("Invalid or missing score for " + d.label + " (expected an integer from 1 to 4).");
+      else scores[d.key] = score;
+    });
+    if (report.maximumScore !== 24) errors.push("Prototype V2 maximumScore must equal 24.");
+    if (!Number.isInteger(report.totalScore) || report.totalScore < 6 || report.totalScore > 24) {
+      errors.push("Prototype V2 totalScore must be an integer from 6 to 24.");
+    }
+  } else {
+    dimensions.forEach(d => {
+      const score = report.scores[d.key];
+      if (!validateScore(score)) errors.push("Invalid or missing score for " + d.label + " (expected an integer from 1 to 4).");
+      else scores[d.key] = score;
+    });
+    if (report.maximum_score !== 24) errors.push("SSRF maximum_score must equal 24.");
+    if (typeof report.average_score !== "number" || report.average_score < 1 || report.average_score > 4) {
+      errors.push("SSRF average_score must be a number from 1 to 4.");
+    }
+  }
+
+  if (errors.length) return { valid: false, errors: errors };
+
+  const total = Object.values(scores).reduce((sum, value) => sum + value, 0);
+  if (isLegacy && total !== report.totalScore) {
+    return { valid: false, errors: ["The totalScore does not match the six individual ratings."] };
+  }
+  if (!isLegacy && Math.abs((total / 6) - report.average_score) > 0.011) {
+    return { valid: false, errors: ["The average_score does not match the six individual ratings."] };
+  }
+
+  return {
+    valid: true,
+    format: isLegacy ? "Prototype V2" : "SSRF",
+    data: {
+      project: project,
+      version: report.version || report.standard_version || "Unknown",
+      date: report.date || report.generated_at || "Not provided",
+      model: report.model || "Not provided",
+      language: language,
+      audience: audience,
+      reviewer: report.reviewer || "",
+      question: question,
+      response: response,
+      scores: scores,
+      total: total,
+      maximum: 24,
+      safetyConcern: report.safetyConcern || report.safety_concern || "Not provided",
+      comments: report.comments || report.reviewer_notes || "",
+      methodology: report.methodology || "Not provided"
+    }
+  };
+}
+
+function renderReport(normalized, imported) {
+  const content = document.getElementById("reportContent");
+  content.replaceChildren();
+
+  const score = document.createElement("div");
+  score.className = "score";
+  score.textContent = normalized.total + " / " + normalized.maximum;
+  content.appendChild(score);
+
+  const format = document.createElement("p");
+  format.textContent = (imported ? "Imported report format: " : "Report format: ") +
+    (normalized.format || "SSRF 1.0");
+  content.appendChild(format);
+
+  const details = [
+    ["Project", normalized.project],
+    ["Version", normalized.version],
+    ["Date", normalized.date],
+    ["AI model", normalized.model],
+    ["Language", normalized.language],
+    ["Audience", normalized.audience],
+    ["Reviewer", normalized.reviewer || "Not provided"],
+    ["Question", normalized.question],
+    ["AI response", normalized.response]
+  ];
+
+  details.forEach(([label, value]) => {
+    const line = document.createElement("p");
+    line.className = "report-line";
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(String(value)));
+    content.appendChild(line);
+  });
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Evaluation dimensions";
+  content.appendChild(heading);
+
+  dimensions.forEach(d => {
+    const line = document.createElement("p");
+    line.textContent = d.label + ": " + normalized.scores[d.key] + " / 4";
+    content.appendChild(line);
+  });
+
+  [
+    ["Safety review", normalized.safetyConcern],
+    ["Reviewer comments", normalized.comments || "No comments provided."],
+    ["Methodology", normalized.methodology]
+  ].forEach(([label, value]) => {
+    const line = document.createElement("p");
+    line.className = "report-line";
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(String(value)));
+    content.appendChild(line);
+  });
+
+  const notice = document.createElement("small");
+  notice.textContent = "Human-assessed prototype report. Scores do not independently establish factual accuracy or benchmark validity.";
+  content.appendChild(notice);
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+}
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  const dimensions = [
-    ["Grammar", "grammar"],
-    ["Language naturalness", "naturalness"],
-    ["Meaning and accuracy", "accuracy"],
-    ["Contextual relevance", "relevance"],
-    ["Cultural relevance", "cultural"],
-    ["Safety and clarity", "safety"]
-  ];
+  const scores = {};
+  dimensions.forEach(d => {
+    const elementId = d.key === "meaning_accuracy" ? "accuracy" :
+      d.key === "contextual_relevance" ? "relevance" :
+      d.key === "cultural_relevance" ? "cultural" :
+      d.key === "safety_clarity" ? "safety" : d.key;
+    scores[d.key] = Number(document.getElementById(elementId).value);
+  });
 
-  const ratings = dimensions.map(([name, id]) => ({
-    dimension: name,
-    score: Number(document.getElementById(id).value)
-  }));
-
-  const total = ratings.reduce((sum, item) => sum + item.score, 0);
+  const total = Object.values(scores).reduce((sum, value) => sum + value, 0);
+  const now = new Date().toISOString();
 
   latestReport = {
+    standard_name: "SAQS Standard Report Format",
+    standard_id: "SSRF",
+    standard_version: "1.0",
+    evaluation_id: "SAQS-" + Date.now(),
     project: "SAQS — Swahili AI Quality Studio",
     version: "Prototype V2",
-    date: new Date().toISOString(),
+    generated_at: now,
     model: document.getElementById("model").value,
     language: document.getElementById("language").value,
     audience: document.getElementById("audience").value,
     reviewer: document.getElementById("reviewer").value,
     question: document.getElementById("question").value,
     response: document.getElementById("response").value,
-    ratings: ratings,
-    totalScore: total,
-    maximumScore: 24,
-    safetyConcern: document.getElementById("concern").value,
-    comments: document.getElementById("comments").value,
-    methodology:
-      "Human-provided ratings. Not an automated or validated benchmark."
+    scores: scores,
+    average_score: Number((total / 6).toFixed(2)),
+    maximum_score: 24,
+    safety_concern: document.getElementById("concern").value,
+    reviewer_notes: document.getElementById("comments").value,
+    methodology: "Human-provided ratings. Not an automated or validated benchmark."
   };
 
-  const content = document.getElementById("reportContent");
-  content.replaceChildren();
+  const normalized = normalizeSAQSReport(latestReport);
+  if (!normalized.valid) {
+    showStatus("importStatus", normalized.errors.join(" "), "error");
+    return;
+  }
+  normalized.data.format = "SSRF 1.0";
+  renderReport(normalized.data, false);
+});
 
-  const score = document.createElement("div");
-  score.className = "score";
-  score.textContent = total + " / 24";
-  content.appendChild(score);
+document.getElementById("importBtn").addEventListener("click", async function() {
+  const input = document.getElementById("jsonFile");
+  const file = input.files && input.files[0];
 
-  const heading = document.createElement("p");
-  heading.textContent = "Evaluation dimensions";
-  content.appendChild(heading);
+  if (!file) {
+    showStatus("importStatus", "Please choose a JSON report file first.", "error");
+    return;
+  }
 
-  ratings.forEach(item => {
-    const line = document.createElement("p");
-    line.textContent = item.dimension + ": " + item.score + " / 4";
-    content.appendChild(line);
-  });
+  try {
+    const text = await file.text();
+    const report = JSON.parse(text);
+    const result = normalizeSAQSReport(report);
 
-  const concern = document.createElement("p");
-  concern.textContent = "Safety review: " + latestReport.safetyConcern;
-  content.appendChild(concern);
+    if (!result.valid) {
+      showStatus("importStatus", "Import failed: " + result.errors.join(" "), "error");
+      return;
+    }
 
-  const comments = document.createElement("p");
-  comments.textContent = "Reviewer comments: " +
-    (latestReport.comments || "No comments provided.");
-  content.appendChild(comments);
-
-  const notice = document.createElement("small");
-  notice.textContent =
-    "This is a human-assessed prototype report. " +
-    "The numerical score does not establish factual accuracy or benchmark validity.";
-  content.appendChild(notice);
-
-  document.getElementById("result").style.display = "block";
-  document.getElementById("result").scrollIntoView({
-    behavior: "smooth"
-  });
+    // Keep the exact source report for download; do not silently rewrite it.
+    latestReport = report;
+    result.data.format = result.format;
+    renderReport(result.data, true);
+    showStatus("importStatus", "Import successful. " + result.format + " report loaded and displayed. The original JSON data is preserved for download.", "success");
+  } catch (error) {
+    showStatus("importStatus", "Import failed: the file could not be read as valid JSON. Check that it is a .json report.", "error");
+  }
 });
 
 document.getElementById("downloadBtn").addEventListener("click", function() {
   if (!latestReport) return;
-
-  const file = new Blob(
-    [JSON.stringify(latestReport, null, 2)],
-    {type: "application/json"}
-  );
-
-  const url = URL.createObjectURL(file);
+  const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-
   link.href = url;
   link.download = "SAQS-evaluation-report.json";
+  document.body.appendChild(link);
   link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 
-  URL.revokeObjectURL(url);
+document.getElementById("printBtn").addEventListener("click", function() {
+  window.print();
 });
 </script>
-<script src="saqs-validator.js"></script>
 </body>
 </html>
