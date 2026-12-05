@@ -83,6 +83,22 @@ Report Generation
 </div>
 
 <div class="card">
+  
+<h2>Import Previous Evaluation</h2>
+<p>Select a previously downloaded SAQS JSON report.</p>
+
+<input
+  type="file"
+  id="jsonFile"
+  accept=".json,application/json"
+>
+
+<button onclick="importReport()">Import Report</button>
+
+<div id="importedResult" class="result"></div>
+
+<hr>
+
 <h2>Submit Evaluation Results</h2>
 
 <label for="record">Evaluation ID</label>
