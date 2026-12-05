@@ -1,0 +1,35 @@
+
+{
+  "standard_name": "SAQS Standard Report Format",
+  "standard_id": "SSRF",
+  "standard_version": "1.0",
+  "project": "Swahili AI Quality Studio",
+  "required_fields": [
+    "evaluation_id",
+    "project",
+    "version",
+    "generated_at",
+    "language",
+    "audience",
+    "question",
+    "response",
+    "scores",
+    "average_score",
+    "maximum_score",
+    "safety_concern",
+    "reviewer_notes"
+  ],
+  "scores": {
+    "grammar": 0,
+    "naturalness": 0,
+    "meaning_accuracy": 0,
+    "contextual_relevance": 0,
+    "cultural_relevance": 0,
+    "safety_clarity": 0
+  },
+  "score_range": {
+    "minimum": 0,
+    "maximum": 4
+  },
+  "methodology": "Human-provided ratings unless otherwise specified"
+}
