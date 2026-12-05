@@ -183,6 +183,65 @@ function downloadReport() {
   link.click();
   URL.revokeObjectURL(url);
 }
+
+function importReport() {
+  const fileInput = document.getElementById("jsonFile");
+  const output = document.getElementById("importedResult");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    output.textContent = "Please select a JSON file first.";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    try {
+      const data = JSON.parse(event.target.result);
+
+      if (
+        !data.evaluation_id ||
+        !data.scores ||
+        !["grammar", "meaning", "naturalness"].every(
+          key => Number.isFinite(data.scores[key]) &&
+          data.scores[key] >= 0 &&
+          data.scores[key] <= 5
+        )
+      ) {
+        throw new Error("Invalid SAQS report format.");
+      }
+
+      report = data;
+
+      document.getElementById("record").value =
+        data.evaluation_id;
+
+      document.getElementById("grammar").value =
+        data.scores.grammar;
+
+      document.getElementById("meaning").value =
+        data.scores.meaning;
+
+      document.getElementById("naturalness").value =
+        data.scores.naturalness;
+
+      document.getElementById("notes").value =
+        data.reviewer_notes || "";
+
+      output.textContent =
+        "Report imported successfully!\n" +
+        "Evaluation ID: " + data.evaluation_id + "\n" +
+        "Average Score: " + data.average_score + "/5";
+
+    } catch (error) {
+      output.textContent = "Import failed: " + error.message;
+    }
+  };
+
+  reader.readAsText(file);
+}
+
 </script>
 </body>
 </html>
