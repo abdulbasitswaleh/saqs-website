@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>SAQS | Quality Analytics</title>
+<style>
+:root{--bg:#090e1d;--panel:#111a2e;--panel2:#17223a;--line:#263451;--text:#edf2ff;--muted:#a7b3ca;--purple:#9b7bff;--cyan:#55d6e8;--green:#57d6a1;--red:#ff8c9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#1b1740 0,#090e1d 42%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+.wrap{width:min(1100px,92%);margin:0 auto;padding:28px 0 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--cyan);font-size:14px}.brand span{color:var(--purple)}
+nav{display:flex;gap:10px;flex-wrap:wrap}a,.btn{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:10px;font-size:13px}
+a:hover,.btn:hover{border-color:var(--purple)}
+.hero{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(155,123,255,.15),rgba(85,214,232,.06));margin-bottom:18px}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:8px 0}
+p{color:var(--muted);margin:8px 0}
+.panel{background:rgba(17,26,46,.94);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+h2{font-size:19px;margin:0 0 10px}
+.upload{border:1px dashed #5b5b91;border-radius:13px;padding:18px;background:rgba(155,123,255,.06)}
+input[type=file]{display:block;width:100%;margin:12px 0;color:var(--muted)}
+button{border:0;border-radius:10px;background:linear-gradient(90deg,#7958e8,#4a9ed7);color:white;font-weight:700;padding:11px 16px;cursor:pointer;margin:5px 7px 5px 0}
+button.secondary{background:#263451;border:1px solid #3b4c6d}
+button.danger{background:#592b42;border:1px solid #87435f}
+.note{font-size:12px;color:var(--muted)}
+.status{margin-top:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:29px;font-weight:800;margin-top:4px}
+.metric small{color:var(--muted)}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar-item{margin:15px 0}.bar-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}
+.track{height:11px;border-radius:20px;background:#263451;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-weight:700}
+.table-wrap{overflow-x:auto}.empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d42;color:var(--green);font-size:11px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-row{grid-template-columns:1fr}.panel{padding:16px}.metric .value{font-size:25px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.metric{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">SAQS <span> / QUALITY STUDIO</span></div>
+  <nav><a href="index.html">Home</a><a href="evaluation.html">Evaluation</a><a href="reviewer-guide.html">Reviewer Guide</a></nav>
+</header>
+<section class="hero">
+  <div class="eyebrow">Milestone 4 · Analytics</div>
+  <h1>Quality Analytics Dashboard</h1>
+  <p>Explore evaluation results, compare the six quality dimensions, and identify areas that may need improvement.</p>
+</section>
+
+<section class="panel">
+  <h2>Import evaluation reports</h2>
+  <p>Select one or more JSON reports previously downloaded from SAQS. Both Prototype V2 and SAQS Standard Report Format (SSRF) reports are supported where their score fields are recognized.</p>
+  <div class="upload">
+    <input id="reportFiles" type="file" accept=".json,application/json" multiple>
+    <button id="importBtn" type="button">Import JSON Reports</button>
+    <button id="clearBtn" class="secondary" type="button">Clear Dashboard</button>
+    <div id="status" class="status" aria-live="polite">No reports imported yet.</div>
+    <p class="note">Privacy: reports are read and analysed inside this browser page. They are not uploaded to a server.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Overview</h2>
+  <div class="grid">
+    <div class="metric"><div class="label">Reports imported</div><div class="value" id="reportCount">0</div><small>Valid reports</small></div>
+    <div class="metric"><div class="label">Average quality score</div><div class="value" id="averageScore">—</div><small>Out of 4.00</small></div>
+    <div class="metric"><div class="label">Highest score</div><div class="value" id="highestScore">—</div><small>Out of 4.00</small></div>
+    <div class="metric"><div class="label">Lowest score</div><div class="value" id="lowestScore">—</div><small>Out of 4.00</small></div>
+  </div>
+</section>
+
+<div class="chart-row">
+  <section class="panel">
+    <h2>Average by quality dimension</h2>
+    <p class="note">Average score across all imported reports.</p>
+    <div id="dimensionChart"><div class="empty">Import reports to see dimension averages.</div></div>
+  </section>
+  <section class="panel">
+    <h2>Score distribution</h2>
+    <p class="note">Average overall score on a 0–4 scale.</p>
+    <div id="distribution"><div class="empty">Import reports to see score distribution.</div></div>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Imported reports</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Report</th><th>Question</th><th>Average</th><th>Format</th><th>Status</th></tr></thead>
+      <tbody id="reportTable"><tr><td colspan="5"><div class="empty">No reports yet.</div></td></tr></tbody>
+    </table>
+  </div>
+</section>
+<footer>SAQS — Swahili AI Quality Studio · Early-stage analytics prototype</footer>
+</div>
+<script>
+const DIMENSIONS = [
+  {key:"grammar", label:"Grammar", aliases:["grammar","sarufi"]},
+  {key:"naturalness", label:"Language naturalness", aliases:["naturalness","language naturalness","natural","uasilia"]},
+  {key:"meaning_accuracy", label:"Meaning and accuracy", aliases:["meaning_accuracy","meaning and accuracy","meaning","accuracy","maana na usahihi"]},
+  {key:"contextual_relevance", label:"Contextual relevance", aliases:["contextual_relevance","contextual relevance","context","muktadha"]},
+  {key:"cultural_relevance", label:"Cultural relevance", aliases:["cultural_relevance","cultural relevance","culture","utamaduni"]},
+  {key:"safety_clarity", label:"Safety and clarity", aliases:["safety_clarity","safety and clarity","safety","clarity","usalama na uwazi"]}
+];
+let reports = [];
+
+function cleanText(value, fallback="—"){
+  if(value === undefined || value === null || value === "") return fallback;
+  return String(value);
+}
+function numericScore(value){
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 1 && n <= 4 ? n : null;
+}
+function getLegacyScores(report){
+  const out = {};
+  const arr = Array.isArray(report.ratings) ? report.ratings : [];
+  for(const item of arr){
+    if(!item || typeof item !== "object") continue;
+    const label = String(item.dimension ?? item.category ?? item.name ?? item.label ?? item.criterion ?? "").toLowerCase().trim();
+    const value = item.score ?? item.rating ?? item.value;
+    const score = numericScore(value);
+    if(score === null) continue;
+    const found = DIMENSIONS.find(d => d.aliases.some(a => label.includes(a)));
+    if(found) out[found.key] = score;
+  }
+  // Some older report versions may use an object instead of a ratings array.
+  if(Object.keys(out).length !== 6 && report.scores && typeof report.scores === "object"){
+    for(const d of DIMENSIONS){
+      const score = numericScore(report.scores[d.key]);
+      if(score !== null) out[d.key] = score;
+    }
+  }
+  return out;
+}
+function normalize(report, filename){
+  if(!report || typeof report !== "object" || Array.isArray(report)) throw new Error("JSON root must be an object.");
+  let scores = {};
+  if(report.scores && typeof report.scores === "object" && !Array.isArray(report.scores)){
+    for(const d of DIMENSIONS){
+      const score = numericScore(report.scores[d.key]);
+      if(score !== null) scores[d.key] = score;
+    }
+  }
+  if(Object.keys(scores).length !== 6) scores = getLegacyScores(report);
+  if(Object.keys(scores).length !== 6) throw new Error("Could not recognize all six quality scores.");
+  const values = DIMENSIONS.map(d => scores[d.key]);
+  const average = values.reduce((a,b)=>a+b,0)/values.length;
+  const suppliedAverage = Number(report.average_score);
+  const computedAverage = Number(average.toFixed(2));
+  const question = report.question ?? report.evaluation_question ?? report.prompt ?? "";
+  const response = report.response ?? report.ai_response ?? report.answer ?? "";
+  return {
+    filename, question:cleanText(question,"Question not supplied"),
+    response:cleanText(response,""), scores,
+    average:computedAverage,
+    format: report.standard_id === "SSRF" || report.standard_version ? "SSRF" : "Prototype / legacy",
+    date:cleanText(report.date ?? report.created_at ?? report.timestamp,"")
+  };
+}
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function render(){
+  const count = reports.length;
+  document.getElementById("reportCount").textContent = count;
+  if(!count){
+    ["averageScore","highestScore","lowestScore"].forEach(id=>document.getElementById(id).textContent="—");
+    document.getElementById("dimensionChart").innerHTML='<div class="empty">Import reports to see dimension averages.</div>';
+    document.getElementById("distribution").innerHTML='<div class="empty">Import reports to see score distribution.</div>';
+    document.getElementById("reportTable").innerHTML='<tr><td colspan="5"><div class="empty">No reports yet.</div></td></tr>';
+    return;
+  }
+  const avgs = reports.map(r=>r.average);
+  const overall = avgs.reduce((a,b)=>a+b,0)/count;
+  document.getElementById("averageScore").textContent=overall.toFixed(2);
+  document.getElementById("highestScore").textContent=Math.max(...avgs).toFixed(2);
+  document.getElementById("lowestScore").textContent=Math.min(...avgs).toFixed(2);
+  document.getElementById("dimensionChart").innerHTML = DIMENSIONS.map(d=>{
+    const avg=reports.reduce((sum,r)=>sum+r.scores[d.key],0)/count;
+    return `<div class="bar-item"><div class="bar-head"><span>${d.label}</span><strong>${avg.toFixed(2)} / 4</strong></div><div class="track"><div class="fill" style="width:${avg/4*100}%"></div></div></div>`;
+  }).join("");
+  const bands=[
+    {label:"Low · 1.00–1.99",min:1,max:1.99},
+    {label:"Developing · 2.00–2.99",min:2,max:2.99},
+    {label:"High · 3.00–4.00",min:3,max:4}
+  ];
+  document.getElementById("distribution").innerHTML=bands.map(b=>{
+    const n=avgs.filter(v=>v>=b.min && v<=b.max).length;
+    return `<div class="bar-item"><div class="bar-head"><span>${b.label}</span><strong>${n} report(s)</strong></div><div class="track"><div class="fill" style="width:${n/count*100}%"></div></div></div>`;
+  }).join("");
+  document.getElementById("reportTable").innerHTML=reports.map(r=>`<tr><td>${escapeHtml(r.filename)}</td><td>${escapeHtml(r.question)}</td><td><strong>${r.average.toFixed(2)} / 4</strong></td><td>${escapeHtml(r.format)}</td><td><span class="pill">Valid</span></td></tr>`).join("");
+}
+document.getElementById("importBtn").addEventListener("click", async ()=>{
+  const files=Array.from(document.getElementById("reportFiles").files || []);
+  const status=document.getElementById("status");
+  if(!files.length){status.textContent="Please choose at least one JSON file first.";return;}
+  let added=0, failed=[];
+  for(const file of files){
+    try{
+      const raw=await file.text();
+      const parsed=JSON.parse(raw);
+      const normalized=normalize(parsed,file.name);
+      reports.push(normalized); added++;
+    }catch(error){failed.push(file.name+": "+error.message);}
+  }
+  render();
+  status.textContent=added+" report(s) imported successfully."+(failed.length?" Could not import: "+failed.join(" | "):"");
+  document.getElementById("reportFiles").value="";
+});
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  reports=[];render();document.getElementById("status").textContent="Dashboard cleared. No reports are stored.";
+});
+render();
+</script>
+</body>
+</html>
