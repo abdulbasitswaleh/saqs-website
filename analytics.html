@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
     <button id="importBtn" type="button">Import JSON Reports</button>
     <button id="clearBtn" class="secondary" type="button">Clear Dashboard</button>
     <div id="status" class="status" aria-live="polite">No reports imported yet.</div>
-    <p class="note">Privacy: reports are analysed in this browser page and are not uploaded to a server.</p>
+    <p class="note">Privacy: reports are stored in this browser on this device only. They are not uploaded to a server. Clearing browser site data or changing browsers may remove them.</p>
   </div>
 </section>
 <section class="panel">
@@ -108,6 +108,23 @@ const DIMENSIONS=[
  {key:"safety_clarity",label:"Safety",aliases:["safety_clarity","safety and clarity","safety","clarity","usalama na uwazi"]}
 ];
 let reports=[];
+const STORAGE_KEY = "saqs_analytics_reports_v1";
+function saveReports(){
+ try{localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));return true;}
+ catch(error){return false;}
+}
+function loadSavedReports(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(!saved)return;
+  const parsed=JSON.parse(saved);
+  if(Array.isArray(parsed)){
+   reports=parsed.filter(r=>r&&typeof r==="object"&&r.scores&&
+    DIMENSIONS.every(d=>numericScore(r.scores[d.key])!==null)&&
+    Number.isFinite(Number(r.average))&&typeof r.model==="string");
+  }
+ }catch(error){reports=[];}
+}
 function numericScore(v){const n=Number(v);return Number.isFinite(n)&&n>=1&&n<=4?n:null}
 function getLegacyScores(r){
  const out={},arr=Array.isArray(r.ratings)?r.ratings:[];
@@ -187,13 +204,22 @@ document.getElementById("importBtn").addEventListener("click",async()=>{
  let added=0,failed=[];
  for(const f of files){try{reports.push(normalize(JSON.parse(await f.text()),f.name));added++}catch(e){failed.push(f.name+": "+e.message)}}
  render();
- status.textContent=added+" report(s) imported successfully."+(failed.length?" Could not import: "+failed.join(" | "):"");
+ const savedOK=saveReports();
+ status.textContent=added+" report(s) imported successfully."+
+  (failed.length?" Could not import: "+failed.join(" | "):"")+
+  (savedOK?" Reports saved in this browser on this device.":" Warning: browser storage was unavailable.");
  document.getElementById("reportFiles").value="";
 });
 document.getElementById("clearBtn").addEventListener("click",()=>{
- reports=[];render();document.getElementById("status").textContent="Dashboard cleared. No reports are stored.";
+ reports=[];render();
+ try{localStorage.removeItem(STORAGE_KEY);}catch(error){}
+ document.getElementById("status").textContent="Dashboard cleared. Saved reports were removed from this browser.";
 });
+loadSavedReports();
 render();
+if(reports.length){
+ document.getElementById("status").textContent=reports.length+" saved report(s) restored from this browser.";
+}
 </script>
 </body>
-  </html>
+                                                                                                                                                                                          </html>
