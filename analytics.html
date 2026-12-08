@@ -142,7 +142,7 @@ function normalizeReport(raw, filename){
     return number;
   });
   const total = scores.reduce((sum, value) => sum + value, 0);
-  const dateValue = getFirst(raw, ["date","createdAt","created_at","timestamp"], "");
+  const dateValue = getFirst(raw, ["date","generated_at","createdAt","created_at","timestamp"], "");
   return {
     id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,8),
     filename: filename || "Imported report",
@@ -154,7 +154,7 @@ function normalizeReport(raw, filename){
     totalScore: total,
     maximumScore: 24,
     average: total / 6,
-    comments: safeText(getFirst(raw, ["comments","reviewer_comments","notes"], "")),
+    comments: safeText(getFirst(raw, ["comments","reviewer_comments","reviewer_notes","notes"], "")),
     safetyConcern: safeText(getFirst(raw, ["safetyConcern","safety_concern"], "")),
     language: safeText(getFirst(raw, ["language"], "")),
     audience: safeText(getFirst(raw, ["audience"], "")),
