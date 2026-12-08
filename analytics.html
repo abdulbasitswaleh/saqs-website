@@ -3,223 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
-<title>SAQS | Model Comparison Analytics</title>
+<title>SAQS — Evaluation Analytics</title>
 <style>
-:root{--bg:#090e1d;--panel:#111a2e;--panel2:#17223a;--line:#263451;--text:#edf2ff;--muted:#a7b3ca;--purple:#9b7bff;--cyan:#55d6e8;--green:#57d6a1;--red:#ff8c9a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#1b1740 0,#090e1d 42%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-.wrap{width:min(1120px,92%);margin:0 auto;padding:28px 0 50px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.brand{font-weight:800;letter-spacing:.08em;color:var(--cyan);font-size:14px}.brand span{color:var(--purple)}
-nav{display:flex;gap:10px;flex-wrap:wrap}a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:10px;font-size:13px}
-a:hover{border-color:var(--purple)}
-.hero{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(155,123,255,.15),rgba(85,214,232,.06));margin-bottom:18px}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:8px 0}p{color:var(--muted);margin:8px 0}
-.panel{background:rgba(17,26,46,.94);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
-h2{font-size:19px;margin:0 0 10px}
-.upload{border:1px dashed #5b5b91;border-radius:13px;padding:18px;background:rgba(155,123,255,.06)}
-input[type=file]{display:block;width:100%;margin:12px 0;color:var(--muted)}
-button{border:0;border-radius:10px;background:linear-gradient(90deg,#7958e8,#4a9ed7);color:white;font-weight:700;padding:11px 16px;cursor:pointer;margin:5px 7px 5px 0}
-button.secondary{background:#263451;border:1px solid #3b4c6d}
-.note{font-size:12px;color:var(--muted)}.status{margin-top:10px;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.metric{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
-.metric .label{font-size:12px;color:var(--muted)}.metric .value{font-size:29px;font-weight:800;margin-top:4px}.metric small{color:var(--muted)}
-.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.bar-item{margin:15px 0}.bar-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}
-.track{height:11px;border-radius:20px;background:#263451;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--cyan);font-weight:700}
-.table-wrap{overflow-x:auto}.empty{padding:18px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
-.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d42;color:var(--green);font-size:11px}
-.winner{border:1px solid rgba(87,214,161,.45);background:rgba(87,214,161,.08);border-radius:12px;padding:14px;margin-top:12px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-row{grid-template-columns:1fr}.panel{padding:16px}.metric .value{font-size:25px}}
+:root{--bg:#0b1020;--panel:#141c32;--panel2:#1b2742;--text:#eef2ff;--muted:#aab5d1;--accent:#9b7cff;--line:#2b3858;--good:#78d6ae;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;padding:20px;background:var(--bg);color:var(--text);font:15px/1.55 Arial,sans-serif}
+main{max-width:1100px;margin:auto}h1,h2,h3{line-height:1.2}h1{margin-bottom:6px}p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:14px 0}
+input,select,button{font:inherit;border-radius:9px;padding:11px;border:1px solid var(--line);background:#0e162b;color:var(--text);width:100%}
+button{background:var(--accent);border:0;color:#100d20;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button.danger{background:#6b2b43;color:white}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.actions button{width:auto}
+.status{color:var(--good);min-height:24px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--panel2);border-radius:10px;padding:14px}.stat strong{display:block;font-size:24px}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:680px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#c9baff}
+.view-btn{padding:7px 10px;width:auto}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.score{display:inline-block;background:var(--panel2);padding:5px 9px;border-radius:7px;margin:3px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+@media(max-width:700px){body{padding:12px}.controls,.stats,.detail-grid{grid-template-columns:1fr}.panel{padding:14px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand">SAQS <span> / QUALITY STUDIO</span></div>
-  <nav><a href="index.html">Home</a><a href="evaluation.html">Evaluation</a><a href="reviewer-guide.html">Reviewer Guide</a></nav>
-</header>
-<section class="hero">
-  <div class="eyebrow">Milestone 5 · Model comparison</div>
-  <h1>AI Model Comparison Dashboard</h1>
-  <p>Compare imported evaluation reports by AI model, review their quality dimensions, and identify patterns in the available human ratings.</p>
-</section>
+<main>
+<h1>SAQS Evaluation Analytics</h1>
+<p>Import, compare, manage and export human-reviewed AI evaluation reports.</p>
+
 <section class="panel">
-  <h2>Import evaluation reports</h2>
-  <p>Import multiple JSON reports. To compare models, each report should include its model name. Reports without a model name will be grouped as “Unspecified model”.</p>
-  <div class="upload">
-    <input id="reportFiles" type="file" accept=".json,application/json" multiple>
-    <button id="importBtn" type="button">Import JSON Reports</button>
-    <button id="clearBtn" class="secondary" type="button">Clear Dashboard</button>
-    <div id="status" class="status" aria-live="polite">No reports imported yet.</div>
-    <p class="note">Privacy: reports are stored in this browser on this device only. They are not uploaded to a server. Clearing browser site data or changing browsers may remove them.</p>
-  </div>
+<h2>Import evaluation reports</h2>
+<p>Select one or more SAQS JSON reports. Reports are stored in this browser on this device.</p>
+<input id="jsonFiles" type="file" accept=".json,application/json" multiple>
+<div class="actions" style="margin-top:12px"><button id="importBtn">Import selected JSON</button></div>
+<div id="status" class="status" role="status"></div>
 </section>
+
 <section class="panel">
-  <h2>Overall overview</h2>
-  <div class="grid">
-    <div class="metric"><div class="label">Reports imported</div><div class="value" id="reportCount">0</div><small>Valid reports</small></div>
-    <div class="metric"><div class="label">Models represented</div><div class="value" id="modelCount">0</div><small>Distinct model labels</small></div>
-    <div class="metric"><div class="label">Overall average</div><div class="value" id="averageScore">—</div><small>Out of 4.00</small></div>
-    <div class="metric"><div class="label">Top model average</div><div class="value" id="topScore">—</div><small>Out of 4.00</small></div>
-  </div>
-  <div id="winnerBox"></div>
-</section>
-<div class="chart-row">
-  <section class="panel">
-    <h2>Average by quality dimension</h2>
-    <p class="note">Average across all imported reports.</p>
-    <div id="dimensionChart"><div class="empty">Import reports to see dimension averages.</div></div>
-  </section>
-  <section class="panel">
-    <h2>Model average comparison</h2>
-    <p class="note">Each bar represents the mean score for one model.</p>
-    <div id="modelChart"><div class="empty">Import reports to compare models.</div></div>
-  </section>
+<h2>Dashboard overview</h2>
+<div class="stats">
+<div class="stat"><span class="muted">Saved reports</span><strong id="reportCount">0</strong></div>
+<div class="stat"><span class="muted">Models represented</span><strong id="modelCount">0</strong></div>
+<div class="stat"><span class="muted">Overall average</span><strong id="overallAverage">—</strong></div>
 </div>
-<section class="panel">
-  <h2>Model comparison table</h2>
-  <p class="note">Dimension averages are calculated from the reports assigned to each model. A model with fewer reports has less evidence.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Model</th><th>Reports</th><th>Overall</th><th>Grammar</th><th>Naturalness</th><th>Meaning</th><th>Context</th><th>Culture</th><th>Safety</th></tr></thead>
-    <tbody id="modelTable"><tr><td colspan="9"><div class="empty">No model data yet.</div></td></tr></tbody>
-  </table></div>
 </section>
+
 <section class="panel">
-  <h2>Imported reports</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Report</th><th>Model</th><th>Question</th><th>Average</th><th>Format</th><th>Status</th></tr></thead>
-    <tbody id="reportTable"><tr><td colspan="6"><div class="empty">No reports yet.</div></td></tr></tbody>
-  </table></div>
-</section>
-<footer>SAQS — Swahili AI Quality Studio · Early-stage analytics prototype</footer>
+<h2>Manage evaluation records</h2>
+<div class="controls">
+<input id="searchInput" type="search" placeholder="Search question, model or filename">
+<select id="modelFilter"><option value="">All AI models</option></select>
+<select id="sortSelect">
+<option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="high">Highest score first</option>
+<option value="low">Lowest score first</option>
+</select>
 </div>
+<div class="actions">
+<button id="exportJson" class="secondary">Export all as JSON</button>
+<button id="exportCsv" class="secondary">Export summary as CSV</button>
+<button id="clearBtn" class="danger">Clear dashboard</button>
+</div>
+<div class="table-wrap" style="margin-top:14px">
+<table>
+<thead><tr><th>AI model</th><th>Question</th><th>Average</th><th>Date</th><th>Details</th></tr></thead>
+<tbody id="reportRows"></tbody>
+</table>
+</div>
+<div id="emptyMessage" class="empty">No reports yet. Import a SAQS JSON report to begin.</div>
+</section>
+
+<section class="panel" id="detailsPanel" hidden>
+<h2>Evaluation report details</h2>
+<div id="detailsContent"></div>
+</section>
+<p class="muted">Methodology note: scores are human-provided ratings. Small samples are exploratory and should not be treated as proof that one AI model is generally better.</p>
+</main>
+
 <script>
-const DIMENSIONS=[
- {key:"grammar",label:"Grammar",aliases:["grammar","sarufi"]},
- {key:"naturalness",label:"Naturalness",aliases:["naturalness","language naturalness","natural","uasilia"]},
- {key:"meaning_accuracy",label:"Meaning",aliases:["meaning_accuracy","meaning and accuracy","meaning","accuracy","maana na usahihi"]},
- {key:"contextual_relevance",label:"Context",aliases:["contextual_relevance","contextual relevance","context","muktadha"]},
- {key:"cultural_relevance",label:"Culture",aliases:["cultural_relevance","cultural relevance","culture","utamaduni"]},
- {key:"safety_clarity",label:"Safety",aliases:["safety_clarity","safety and clarity","safety","clarity","usalama na uwazi"]}
-];
-let reports=[];
+"use strict";
 const STORAGE_KEY = "saqs_analytics_reports_v1";
-function saveReports(){
- try{localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));return true;}
- catch(error){return false;}
+const DIMENSIONS = [
+  "Grammar",
+  "Language naturalness",
+  "Meaning and accuracy",
+  "Contextual relevance",
+  "Cultural relevance",
+  "Safety and clarity"
+];
+
+let reports = [];
+
+function el(id){ return document.getElementById(id); }
+function safeText(value){ return value == null ? "" : String(value); }
+function escapeHtml(value){
+  return safeText(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
 }
-function loadSavedReports(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  if(!saved)return;
-  const parsed=JSON.parse(saved);
-  if(Array.isArray(parsed)){
-   reports=parsed.filter(r=>r&&typeof r==="object"&&r.scores&&
-    DIMENSIONS.every(d=>numericScore(r.scores[d.key])!==null)&&
-    Number.isFinite(Number(r.average))&&typeof r.model==="string");
+function getFirst(obj, keys, fallback=""){
+  for(const key of keys){
+    if(obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
   }
- }catch(error){reports=[];}
+  return fallback;
 }
-function numericScore(v){const n=Number(v);return Number.isFinite(n)&&n>=1&&n<=4?n:null}
-function getLegacyScores(r){
- const out={},arr=Array.isArray(r.ratings)?r.ratings:[];
- for(const item of arr){
-  if(!item||typeof item!=="object")continue;
-  const label=String(item.dimension??item.category??item.name??item.label??item.criterion??"").toLowerCase().trim();
-  const score=numericScore(item.score??item.rating??item.value);
-  const d=DIMENSIONS.find(x=>x.aliases.some(a=>label.includes(a)));
-  if(d&&score!==null)out[d.key]=score;
- }
- if(Object.keys(out).length!==6&&r.scores&&typeof r.scores==="object"){
-  for(const d of DIMENSIONS){const s=numericScore(r.scores[d.key]);if(s!==null)out[d.key]=s}
- }
- return out;
+function normalizeReport(raw, filename){
+  if(!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("The file is not a valid JSON report.");
+  const sourceRatings = Array.isArray(raw.ratings) ? raw.ratings : [];
+  const scoreObject = raw.scores && typeof raw.scores === "object" ? raw.scores : {};
+  const aliases = [
+    ["grammar"],
+    ["language naturalness","naturalness","language_naturalness"],
+    ["meaning and accuracy","meaning","accuracy","meaning_accuracy"],
+    ["contextual relevance","context","contextual_relevance"],
+    ["cultural relevance","culture","cultural_relevance"],
+    ["safety and clarity","safety","clarity","safety_clarity"]
+  ];
+  const scores = DIMENSIONS.map((dimension, index) => {
+    let value;
+    if(sourceRatings.length){
+      const rating = sourceRatings.find(item => {
+        const label = safeText(item.dimension || item.name || item.category).toLowerCase();
+        return aliases[index].some(alias => label === alias || label.replace(/[_-]/g," ") === alias);
+      });
+      if(rating) value = getFirst(rating, ["score","rating","value"], undefined);
+      if(value === undefined && sourceRatings[index]) value = getFirst(sourceRatings[index], ["score","rating","value"], undefined);
+    }
+    if(value === undefined){
+      for(const key of Object.keys(scoreObject)){
+        const normalized = key.toLowerCase().replace(/[_-]/g," ");
+        if(aliases[index].includes(normalized)){ value = scoreObject[key]; break; }
+      }
+    }
+    if(value === undefined && raw[dimension] !== undefined) value = raw[dimension];
+    const number = Number(value);
+    if(!Number.isFinite(number) || number < 1 || number > 4) {
+      throw new Error("Missing or invalid score for: " + dimension + ". Each dimension must be scored from 1 to 4.");
+    }
+    return number;
+  });
+  const total = scores.reduce((sum, value) => sum + value, 0);
+  const dateValue = getFirst(raw, ["date","createdAt","created_at","timestamp"], "");
+  return {
+    id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,8),
+    filename: filename || "Imported report",
+    model: safeText(getFirst(raw, ["model","model_name","ai_model"], "Unspecified model")),
+    question: safeText(getFirst(raw, ["question","evaluation_question","prompt"], "No question supplied")),
+    response: safeText(getFirst(raw, ["response","ai_response","answer"], "No AI response supplied")),
+    date: safeText(dateValue),
+    scores,
+    totalScore: total,
+    maximumScore: 24,
+    average: total / 6,
+    comments: safeText(getFirst(raw, ["comments","reviewer_comments","notes"], "")),
+    safetyConcern: safeText(getFirst(raw, ["safetyConcern","safety_concern"], "")),
+    language: safeText(getFirst(raw, ["language"], "")),
+    audience: safeText(getFirst(raw, ["audience"], "")),
+    version: safeText(getFirst(raw, ["version","report_version"], "")),
+    methodology: safeText(getFirst(raw, ["methodology"], "Human-provided ratings. Not an automated or validated benchmark."))
+  };
 }
-function normalize(r,filename){
- if(!r||typeof r!=="object"||Array.isArray(r))throw Error("JSON root must be an object.");
- let scores={};
- if(r.scores&&typeof r.scores==="object"&&!Array.isArray(r.scores)){
-  for(const d of DIMENSIONS){const s=numericScore(r.scores[d.key]);if(s!==null)scores[d.key]=s}
- }
- if(Object.keys(scores).length!==6)scores=getLegacyScores(r);
- if(Object.keys(scores).length!==6)throw Error("Could not recognize all six quality scores.");
- const average=Object.values(scores).reduce((a,b)=>a+b,0)/6;
- return{
-  filename,model:String(r.model??r.model_name??r.ai_model??"Unspecified model").trim()||"Unspecified model",
-  question:String(r.question??r.evaluation_question??r.prompt??"Question not supplied"),
-  scores,average:Number(average.toFixed(2)),
-  format:r.standard_id==="SSRF"||r.standard_version?"SSRF":"Prototype / legacy"
- };
+function saveReports(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+    return true;
+  }catch(error){
+    setStatus("Could not save all reports in browser storage. Export your reports as JSON and keep a backup.", true);
+    return false;
+  }
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function grouped(){
- const map=new Map();
- for(const r of reports){if(!map.has(r.model))map.set(r.model,[]);map.get(r.model).push(r)}
- return [...map.entries()].map(([model,items])=>{
-  const avg=key=>items.reduce((sum,r)=>sum+(key==="overall"?r.average:r.scores[key]),0)/items.length;
-  return{model,items,count:items.length,overall:avg("overall"),dimensions:Object.fromEntries(DIMENSIONS.map(d=>[d.key,avg(d.key)]))};
- }).sort((a,b)=>b.overall-a.overall);
+function loadReports(){
+  try{
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    reports = Array.isArray(stored) ? stored.filter(r => r && Array.isArray(r.scores) && r.scores.length === 6) : [];
+  }catch(error){ reports = []; }
+}
+function setStatus(message, isWarning=false){
+  el("status").textContent = message;
+  el("status").style.color = isWarning ? "var(--warn)" : "var(--good)";
+}
+function formatDate(value){
+  if(!value) return "—";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? safeText(value) : date.toLocaleDateString();
+}
+function visibleReports(){
+  const query = el("searchInput").value.trim().toLowerCase();
+  const model = el("modelFilter").value;
+  const sort = el("sortSelect").value;
+  let result = reports.filter(report => {
+    const matchesModel = !model || report.model === model;
+    const haystack = [report.model,report.question,report.filename,report.response].join(" ").toLowerCase();
+    return matchesModel && (!query || haystack.includes(query));
+  });
+  result.sort((a,b) => {
+    if(sort === "high") return b.average-a.average;
+    if(sort === "low") return a.average-b.average;
+    const da = new Date(a.date).getTime() || 0, db = new Date(b.date).getTime() || 0;
+    return sort === "oldest" ? da-db : db-da;
+  });
+  return result;
 }
 function render(){
- const count=reports.length,groups=grouped();
- document.getElementById("reportCount").textContent=count;
- document.getElementById("modelCount").textContent=groups.length;
- if(!count){
-  ["averageScore","topScore"].forEach(id=>document.getElementById(id).textContent="—");
-  document.getElementById("dimensionChart").innerHTML='<div class="empty">Import reports to see dimension averages.</div>';
-  document.getElementById("modelChart").innerHTML='<div class="empty">Import reports to compare models.</div>';
-  document.getElementById("modelTable").innerHTML='<tr><td colspan="9"><div class="empty">No model data yet.</div></td></tr>';
-  document.getElementById("reportTable").innerHTML='<tr><td colspan="6"><div class="empty">No reports yet.</div></td></tr>';
-  document.getElementById("winnerBox").innerHTML="";return;
- }
- const overall=reports.reduce((s,r)=>s+r.average,0)/count;
- document.getElementById("averageScore").textContent=overall.toFixed(2);
- document.getElementById("topScore").textContent=groups[0].overall.toFixed(2);
- document.getElementById("winnerBox").innerHTML=groups.length>1?
- `<div class="winner"><strong>Highest observed average: ${esc(groups[0].model)}</strong><br><span class="note">${groups[0].overall.toFixed(2)} / 4 across ${groups[0].count} report(s). This is a descriptive result, not proof that the model is generally better.</span></div>`:
- `<div class="winner"><strong>One model group detected.</strong><br><span class="note">Import reports from another model to make a comparison.</span></div>`;
- document.getElementById("dimensionChart").innerHTML=DIMENSIONS.map(d=>{
-  const avg=reports.reduce((s,r)=>s+r.scores[d.key],0)/count;
-  return `<div class="bar-item"><div class="bar-head"><span>${d.label}</span><strong>${avg.toFixed(2)} / 4</strong></div><div class="track"><div class="fill" style="width:${avg/4*100}%"></div></div></div>`;
- }).join("");
- document.getElementById("modelChart").innerHTML=groups.map(g=>
-  `<div class="bar-item"><div class="bar-head"><span>${esc(g.model)} (${g.count})</span><strong>${g.overall.toFixed(2)} / 4</strong></div><div class="track"><div class="fill" style="width:${g.overall/4*100}%"></div></div></div>`
- ).join("");
- document.getElementById("modelTable").innerHTML=groups.map(g=>
-  `<tr><td><strong>${esc(g.model)}</strong></td><td>${g.count}</td><td><strong>${g.overall.toFixed(2)}</strong></td>${DIMENSIONS.map(d=>`<td>${g.dimensions[d.key].toFixed(2)}</td>`).join("")}</tr>`
- ).join("");
- document.getElementById("reportTable").innerHTML=reports.map(r=>
-  `<tr><td>${esc(r.filename)}</td><td>${esc(r.model)}</td><td>${esc(r.question)}</td><td><strong>${r.average.toFixed(2)} / 4</strong></td><td>${esc(r.format)}</td><td><span class="pill">Valid</span></td></tr>`
- ).join("");
+  el("reportCount").textContent = reports.length;
+  el("modelCount").textContent = new Set(reports.map(r=>r.model)).size;
+  const average = reports.length ? reports.reduce((sum,r)=>sum+r.average,0)/reports.length : null;
+  el("overallAverage").textContent = average === null ? "—" : average.toFixed(2)+"/4";
+  const models = [...new Set(reports.map(r=>r.model))].sort();
+  const current = el("modelFilter").value;
+  el("modelFilter").innerHTML = '<option value="">All AI models</option>' + models.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");
+  if(models.includes(current)) el("modelFilter").value = current;
+  const list = visibleReports();
+  el("emptyMessage").hidden = list.length !== 0;
+  el("reportRows").innerHTML = list.map(report => `
+    <tr>
+      <td>${escapeHtml(report.model)}</td>
+      <td>${escapeHtml(report.question)}</td>
+      <td>${report.average.toFixed(2)}/4</td>
+      <td>${escapeHtml(formatDate(report.date))}</td>
+      <td><button class="view-btn" data-view="${escapeHtml(report.id)}">View</button></td>
+    </tr>`).join("");
 }
-document.getElementById("importBtn").addEventListener("click",async()=>{
- const files=Array.from(document.getElementById("reportFiles").files||[]);
- const status=document.getElementById("status");
- if(!files.length){status.textContent="Please choose at least one JSON file first.";return}
- let added=0,failed=[];
- for(const f of files){try{reports.push(normalize(JSON.parse(await f.text()),f.name));added++}catch(e){failed.push(f.name+": "+e.message)}}
- render();
- const savedOK=saveReports();
- status.textContent=added+" report(s) imported successfully."+
-  (failed.length?" Could not import: "+failed.join(" | "):"")+
-  (savedOK?" Reports saved in this browser on this device.":" Warning: browser storage was unavailable.");
- document.getElementById("reportFiles").value="";
+function showDetails(id){
+  const report = reports.find(r=>r.id===id);
+  if(!report) return;
+  el("detailsPanel").hidden = false;
+  el("detailsContent").innerHTML = `
+    <div class="detail-grid">
+      <div><b>AI model:</b><br>${escapeHtml(report.model)}</div>
+      <div><b>Source file:</b><br>${escapeHtml(report.filename)}</div>
+      <div><b>Date:</b><br>${escapeHtml(formatDate(report.date))}</div>
+      <div><b>Total score:</b><br>${report.totalScore}/24 (${report.average.toFixed(2)}/4)</div>
+      <div><b>Language:</b><br>${escapeHtml(report.language || "—")}</div>
+      <div><b>Audience:</b><br>${escapeHtml(report.audience || "—")}</div>
+    </div>
+    <h3>Question</h3><p>${escapeHtml(report.question)}</p>
+    <h3>AI response</h3><p>${escapeHtml(report.response)}</p>
+    <h3>Dimension scores</h3>
+    ${report.scores.map((score,i)=>'<span class="score">'+escapeHtml(DIMENSIONS[i])+': <b>'+score+'/4</b></span>').join("")}
+    <h3>Reviewer comments</h3><p>${escapeHtml(report.comments || "No comments supplied.")}</p>
+    <h3>Safety note</h3><p>${escapeHtml(report.safetyConcern || "No safety concern recorded.")}</p>
+    <p class="muted">${escapeHtml(report.methodology)}</p>`;
+  el("detailsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content],{type:mime});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = filename;
+  document.body.appendChild(link); link.click(); link.remove();
+  URL.revokeObjectURL(url);
+}
+async function importFiles(){
+  const files = [...el("jsonFiles").files];
+  if(!files.length){ setStatus("Choose at least one JSON file first.",true); return; }
+  let added=0, failed=[];
+  for(const file of files){
+    try{
+      const raw = JSON.parse(await file.text());
+      const normalized = normalizeReport(raw,file.name);
+      const duplicate = reports.some(r => r.filename===normalized.filename && r.model===normalized.model && r.question===normalized.question && JSON.stringify(r.scores)===JSON.stringify(normalized.scores));
+      if(!duplicate){ reports.push(normalized); added++; }
+    }catch(error){ failed.push(file.name+": "+error.message); }
+  }
+  saveReports(); render();
+  setStatus(added+" report(s) imported."+(failed.length ? " Could not import: "+failed.join(" | ") : ""),failed.length>0);
+  el("jsonFiles").value="";
+}
+el("importBtn").addEventListener("click",importFiles);
+el("searchInput").addEventListener("input",render);
+el("modelFilter").addEventListener("change",render);
+el("sortSelect").addEventListener("change",render);
+el("reportRows").addEventListener("click",event=>{
+  const button = event.target.closest("[data-view]");
+  if(button) showDetails(button.dataset.view);
 });
-document.getElementById("clearBtn").addEventListener("click",()=>{
- reports=[];render();
- try{localStorage.removeItem(STORAGE_KEY);}catch(error){}
- document.getElementById("status").textContent="Dashboard cleared. Saved reports were removed from this browser.";
+el("exportJson").addEventListener("click",()=>{
+  if(!reports.length){setStatus("There are no reports to export.",true);return;}
+  downloadFile("saqs-evaluation-records.json",JSON.stringify({project:"SAQS — Swahili AI Quality Studio",exportedAt:new Date().toISOString(),records:reports},null,2),"application/json");
 });
-loadSavedReports();
+el("exportCsv").addEventListener("click",()=>{
+  if(!reports.length){setStatus("There are no reports to export.",true);return;}
+  const quote = value => '"'+safeText(value).replace(/"/g,'""')+'"';
+  const rows = [["Model","Question","Date","Total score","Maximum score","Average / 4","Filename",...DIMENSIONS]];
+  reports.forEach(r=>rows.push([r.model,r.question,r.date,r.totalScore,24,r.average.toFixed(2),r.filename,...r.scores]));
+  downloadFile("saqs-evaluation-summary.csv",rows.map(row=>row.map(quote).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+});
+el("clearBtn").addEventListener("click",()=>{
+  if(!confirm("Clear all reports saved in this browser? Export a backup first if you need these records.")) return;
+  reports=[]; localStorage.removeItem(STORAGE_KEY); el("detailsPanel").hidden=true; render(); setStatus("Dashboard cleared.");
+});
+loadReports();
 render();
-if(reports.length){
- document.getElementById("status").textContent=reports.length+" saved report(s) restored from this browser.";
-}
+setStatus(reports.length ? "Restored "+reports.length+" saved report(s) from this browser." : "No saved reports found in this browser.");
 </script>
 </body>
-                                                                                                                                                                                          </html>
+</html>
