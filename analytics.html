@@ -108,13 +108,15 @@ function normalizeReport(raw, filename){
   if(!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("The file is not a valid JSON report.");
   const sourceRatings = Array.isArray(raw.ratings) ? raw.ratings : [];
   const scoreObject = raw.scores && typeof raw.scores === "object" ? raw.scores : {};
+  // All aliases use lowercase words with spaces because incoming keys
+  // are normalized from underscores and hyphens before comparison.
   const aliases = [
     ["grammar"],
-    ["language naturalness","naturalness","language_naturalness"],
-    ["meaning and accuracy","meaning","accuracy","meaning_accuracy"],
-    ["contextual relevance","context","contextual_relevance"],
-    ["cultural relevance","culture","cultural_relevance"],
-    ["safety and clarity","safety","clarity","safety_clarity"]
+    ["language naturalness","naturalness"],
+    ["meaning and accuracy","meaning accuracy","meaning","accuracy"],
+    ["contextual relevance","contextual relevance","context"],
+    ["cultural relevance","cultural relevance","culture"],
+    ["safety and clarity","safety clarity","safety","clarity"]
   ];
   const scores = DIMENSIONS.map((dimension, index) => {
     let value;
