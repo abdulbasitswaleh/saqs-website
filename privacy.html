@@ -1,76 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SAQS privacy notice for the current browser-based prototype.">
-<title>SAQS — Privacy Notice</title>
-<style>
-:root{--bg:#0b1020;--panel:#141c32;--text:#eef2ff;--muted:#b4bfd9;--accent:#b8a2ff;--line:#2b3858}
-*{box-sizing:border-box}body{margin:0;padding:22px;background:var(--bg);color:var(--text);font:16px/1.65 Arial,sans-serif}
-main{max-width:850px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
-h1,h2{line-height:1.25}h1{font-size:30px;margin-bottom:6px}h2{font-size:20px;color:var(--accent);margin-top:0}
-p,li{color:var(--muted)}a{color:var(--accent)}.updated{font-size:14px;color:var(--muted)}
-.notice{border-left:4px solid var(--accent);padding:12px 15px;background:#1b2742;border-radius:6px}
-footer{color:var(--muted);font-size:13px;padding:10px 0 25px}
-@media(max-width:600px){body{padding:12px}.panel{padding:16px}h1{font-size:25px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SAQS Privacy Notice explains what evaluation information may be collected, where it is stored, and how it is handled.">
+  <title>Privacy Notice | SAQS</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#131b32; --text:#edf1ff; --muted:#b6c0dc; --accent:#a78bfa; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--text); font:16px/1.65 Arial,sans-serif; }
+    main { max-width:850px; margin:0 auto; }
+    header, section { background:var(--panel); border:1px solid #293451; border-radius:14px; padding:22px; margin-bottom:16px; }
+    h1, h2 { line-height:1.25; }
+    h1 { margin:0 0 8px; font-size:2rem; }
+    h2 { margin:0 0 10px; font-size:1.2rem; color:var(--accent); }
+    p, li { color:var(--muted); }
+    a { color:#c4b5fd; }
+    .meta { font-size:.9rem; color:var(--muted); }
+    footer { text-align:center; color:var(--muted); padding:12px; }
+    .back { display:inline-block; margin-top:10px; }
+  </style>
 </head>
 <body>
 <main>
-<header>
-<h1>SAQS Privacy Notice</h1>
-<p>How the SAQS prototype handles evaluation information.</p>
-<p class="updated">Last updated: 8 December 2026</p>
-</header>
-<section class="panel notice">
-<strong>Important prototype notice</strong>
-<p>This version of SAQS is a browser-based prototype. Evaluation reports imported into the Analytics Dashboard are stored in the local storage of the browser and device being used. They are not automatically uploaded to a central SAQS server by the dashboard.</p>
-</section>
-<section class="panel">
-<h2>1. Information that may be included</h2>
-<p>Evaluation reports may contain the AI model name, language, audience, evaluation question, AI response, reviewer-provided scores, reviewer notes, safety observations and report dates. The information included depends on the report created or imported by the reviewer.</p>
-</section>
-<section class="panel">
-<h2>2. Where information is stored</h2>
-<p>The current Analytics Dashboard uses your browser's local storage to keep imported evaluation records on the same browser and device. This storage is not a shared online database. Reports are not automatically available to other reviewers or on another device.</p>
-<p>SAQS is hosted as a static website. This notice describes the current prototype's report-handling behaviour; it does not make claims about every technical log or service operated by the website hosting provider.</p>
-</section>
-<section class="panel">
-<h2>3. Your choices and keeping backups</h2>
-<ul>
-<li>You can export evaluation records as JSON or CSV using the dashboard's export controls.</li>
-<li>Keep exported JSON files in a safe place if you need a backup.</li>
-<li>Clearing browser site data, changing browsers or changing devices may make locally stored dashboard records unavailable.</li>
-<li>The dashboard's Clear Dashboard control removes the reports stored by the dashboard in that browser.</li>
-</ul>
-</section>
-<section class="panel">
-<h2>4. Information to avoid submitting</h2>
-<p>Do not include passwords, account credentials, private contact details, government identification numbers, confidential business information or other sensitive personal information in evaluation questions, AI responses, reviewer notes or uploaded reports.</p>
-<p>Where possible, use fictional examples or remove identifying details before creating or importing a report.</p>
-</section>
-<section class="panel">
-<h2>5. How evaluation information is used</h2>
-<p>In this prototype, imported reports are used by the reviewer to inspect scores, compare records, view report details and export summaries. The dashboard's current local-storage feature does not itself send those reports to a central SAQS database.</p>
-</section>
-<section class="panel">
-<h2>6. Data sharing and access</h2>
-<p>Because reports are stored locally in the browser, anyone who can access the same browser profile or device may be able to access those stored reports. Take care when using a shared device and avoid saving sensitive information.</p>
-<p>Exported files can be shared by whoever downloads them. Check their contents before sending them to another person.</p>
-</section>
-<section class="panel">
-<h2>7. Changes to this notice</h2>
-<p>This notice may be updated as SAQS develops. If future versions introduce accounts, a central database, external services or other data-processing features, this notice must be reviewed and updated to explain those changes before those features are used.</p>
-</section>
-<section class="panel">
-<h2>8. Contact</h2>
-<p>This prototype does not yet publish a verified privacy contact address. A contact method should be added here before SAQS is opened to external reviewers or used to collect information from the public.</p>
-</section>
-<footer>
-<p>SAQS — Swahili AI Quality Studio · Prototype privacy information</p>
-<p><a href="index.html">Return to SAQS homepage</a></p>
-</footer>
+  <header>
+    <h1>SAQS Privacy Notice</h1>
+    <p>Swahili AI Quality Studio (SAQS)</p>
+    <p class="meta">Last updated: 8 December 2026</p>
+    <a class="back" href="index.html">← Back to homepage</a>
+  </header>
+
+  <section>
+    <h2>1. Information that may be included</h2>
+    <p>Evaluation reports may contain AI-generated responses, reviewer ratings, reviewer notes, model names, language details, project information, and evaluation dates. Only include information needed for the evaluation.</p>
+  </section>
+
+  <section>
+    <h2>2. Where information is stored</h2>
+    <p>The current SAQS prototype stores saved dashboard reports in the local storage of the browser on the device being used. The current prototype does not send dashboard reports to a central SAQS server. Information may remain on that device until browser data is cleared.</p>
+  </section>
+
+  <section>
+    <h2>3. Your choices and backups</h2>
+    <p>You choose what evaluation information to enter and whether to export reports. Exported JSON or CSV files are saved outside the dashboard and may be shared by whoever has access to them. Keep backups securely and delete exported copies when they are no longer needed.</p>
+  </section>
+
+  <section>
+    <h2>4. Information to avoid submitting</h2>
+    <p>Do not enter passwords, payment details, government identification numbers, private contact details, confidential business information, or sensitive personal information about yourself or another person. Use anonymized examples wherever possible.</p>
+  </section>
+
+  <section>
+    <h2>5. How evaluation information is used</h2>
+    <p>Evaluation information is used to review language quality, meaning and accuracy, contextual relevance, cultural relevance, and safety and clarity in AI responses. Scores are human-provided assessments and should not be treated as an independently validated benchmark.</p>
+  </section>
+
+  <section>
+    <h2>6. Data sharing and access</h2>
+    <p>The current prototype does not provide a shared central database. If you choose to send or share an exported report, the recipient may be able to view the information it contains. Check a report before sharing it.</p>
+  </section>
+
+  <section>
+    <h2>7. Changes to this notice</h2>
+    <p>This notice may be updated as SAQS develops. The date at the top indicates when this page was last updated. Check this page periodically for changes.</p>
+  </section>
+
+  <section>
+    <h2>8. Contact</h2>
+    <p>For questions about this Privacy Notice or the SAQS prototype, contact:</p>
+    <p><strong>Email:</strong> <a href="mailto:Basterbasit@gmail.com">Basterbasit@gmail.com</a></p>
+  </section>
+
+  <footer>© 2026 SAQS — Swahili AI Quality Studio</footer>
 </main>
 </body>
 </html>
