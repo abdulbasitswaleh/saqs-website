@@ -1,116 +1,158 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SAQS is an independent initiative exploring how to evaluate the quality, safety and cultural relevance of AI responses in Swahili.">
-  <meta name="theme-color" content="#090d1c">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="SAQS — Swahili AI Quality Studio. A prototype for human review of AI-generated Swahili responses.">
   <title>SAQS — Swahili AI Quality Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --bg: #090e1d;
+      --panel: #111a2e;
+      --panel2: #17223a;
+      --line: #263451;
+      --text: #edf2ff;
+      --muted: #a7b3ca;
+      --purple: #9b7bff;
+      --cyan: #55d6e8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #1b1740 0, var(--bg) 42%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap; padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { color: var(--cyan); font-weight: 800; letter-spacing: .1em; }
+    .brand span { color: var(--purple); }
+    nav { display: flex; gap: 9px; flex-wrap: wrap; }
+    nav a, .button {
+      display: inline-block; text-decoration: none; padding: 9px 13px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: var(--panel); font-size: 14px;
+    }
+    nav a:hover, .button:hover { border-color: var(--purple); }
+    .hero {
+      margin: 28px 0 18px; padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(135deg, rgba(155,123,255,.16), rgba(85,214,232,.07));
+    }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 10px 0 14px; }
+    h2 { font-size: 22px; margin: 0 0 10px; }
+    h3 { font-size: 17px; margin: 0 0 7px; }
+    p { color: var(--muted); margin: 8px 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .primary { background: linear-gradient(90deg, #7958e8, #397fae); border: 0; font-weight: 700; }
+    .section { margin: 28px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: rgba(17,26,46,.94); border: 1px solid var(--line);
+      border-radius: 15px; padding: 19px;
+    }
+    .card p { font-size: 14px; }
+    .card-link { display: inline-block; margin-top: 12px; color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .notice {
+      border-left: 4px solid var(--purple); background: var(--panel2);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .notice strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--line); margin-top: 38px;
+      padding: 22px 0 34px; display: flex; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; font-size: 13px;
+    }
+    footer p { margin: 0; }
+    .footer-links { display: flex; gap: 15px; flex-wrap: wrap; }
+    .footer-links a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { align-items: flex-start; } }
+  </style>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="SAQS home">
-      <span class="brand-mark">S<span>A</span></span>
-      <span class="brand-name">SAQS<small>SWahili AI Quality Studio</small></span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav id="mainNav" class="main-nav">
-      <a href="#mission">Mission</a><a href="#lab">Evaluation Lab</a><a href="#method">Methodology</a><a href="#research">Research</a><a href="#about">About</a>
-      <a class="nav-cta" href="#contact">Get involved <span>↗</span></a>
-    </nav>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="brand">SAQS <span>/ QUALITY STUDIO</span></div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="evaluation.html">Evaluation</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="reviewer-guide.html">Reviewer Guide</a>
+      </nav>
+    </header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> AN EARLY-STAGE OPEN RESEARCH INITIATIVE</div>
-        <h1>Making AI work<br>better in <span class="gradient-text">Swahili.</span></h1>
-        <p class="hero-lead">We are building an open approach to evaluating AI responses for Swahili language quality, safety and cultural relevance.</p>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Swahili AI Quality Studio · Prototype</div>
+        <h1>Evaluate AI responses.<br>Improve Swahili quality.</h1>
+        <p>
+          SAQS is a developing human-review workspace for assessing AI-generated
+          Swahili responses across language quality, meaning, context, culture,
+          and safety.
+        </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#lab">Explore the evaluation lab <span>→</span></a>
-          <a class="button button-quiet" href="#mission">Discover our mission</a>
+          <a class="button primary" href="evaluation.html">Start an evaluation</a>
+          <a class="button" href="analytics.html">Open analytics dashboard</a>
+          <a class="button" href="reviewer-guide.html">Read reviewer guide</a>
         </div>
-        <div class="hero-note"><span class="tiny-dot"></span> Built in Tanzania · Designed for a global Swahili-speaking community</div>
-      </div>
-      <div class="hero-visual" aria-label="Abstract illustration representing Swahili language and artificial intelligence">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core"><div class="core-inner">SA<span>Q</span>S</div><small>LANGUAGE × AI</small></div>
-        <div class="float-card card-top"><span class="mini-icon">文</span><div><b>Language quality</b><small>Natural communication</small></div><span class="status-dot"></span></div>
-        <div class="float-card card-bottom"><span class="mini-icon purple">◎</span><div><b>Human-centred testing</b><small>Context matters</small></div><span class="status-dot"></span></div>
-        <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
-      </div>
-    </section>
+      </section>
 
-    <section class="trust-strip section-wrap" aria-label="Project principles">
-      <div><span class="strip-icon">⌘</span> Open research</div><div><span class="strip-icon">◈</span> Swahili-first</div><div><span class="strip-icon">◎</span> Human-centred</div><div><span class="strip-icon">↗</span> Evidence-led</div>
-    </section>
-
-    <section class="section-wrap section-block" id="mission">
-      <div class="section-heading"><div class="eyebrow">01 / THE CHALLENGE</div><h2>Language should never<br>be a barrier to <span class="gradient-text">better AI.</span></h2></div>
-      <div class="mission-grid">
-        <article class="glass-card problem-card"><div class="card-symbol">⌁</div><h3>The challenge</h3><p>AI systems can perform unevenly across languages. A response that sounds fluent may still be inaccurate, unclear, unsafe or disconnected from the user's context.</p></article>
-        <article class="glass-card solution-card"><div class="card-symbol">✳</div><h3>Our direction</h3><p>SAQS is exploring practical ways to test AI responses in Swahili, document weaknesses and make evaluation resources useful to researchers, developers and communities.</p></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block lab-section" id="lab">
-      <div class="section-heading"><div class="eyebrow">02 / INTERACTIVE DEMO</div><h2>Inside the <span class="gradient-text">evaluation lab.</span></h2><p>This small demonstration shows how a Swahili response could be reviewed. It is a prototype, not a validated benchmark or an automated AI judgement.</p></div>
-      <div class="lab-panel">
-        <div class="lab-top"><div><span class="live-indicator"></span> SAQS RESPONSE REVIEWER</div><span class="demo-label">ILLUSTRATIVE DEMO</span></div>
-        <label for="prompt">Test prompt <span>Swahili</span></label>
-        <textarea id="prompt" rows="2">Ninawezaje kuweka bajeti ya matumizi yangu?</textarea>
-        <label for="response">AI response to review <span>Example response</span></label>
-        <textarea id="response" rows="3">Unaweza kuanza kwa kuandika mapato yako, kupanga matumizi muhimu, kuweka kiasi cha akiba na kufuatilia matumizi yako kila wiki.</textarea>
-        <div class="review-controls">
-          <div class="review-hint">Choose a review dimension to explore.</div>
-          <button class="button button-primary" id="reviewBtn">Review example <span>→</span></button>
+      <section class="section">
+        <h2>What you can do with SAQS</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>01 · Evaluate responses</h3>
+            <p>Review an AI-generated response using six human-rated quality dimensions and record reviewer observations.</p>
+            <a class="card-link" href="evaluation.html">Open Evaluation Engine →</a>
+          </article>
+          <article class="card">
+            <h3>02 · Compare evaluation reports</h3>
+            <p>Import saved JSON reports, inspect results, search and filter records, and export available summaries.</p>
+            <a class="card-link" href="analytics.html">Open Analytics Dashboard →</a>
+          </article>
+          <article class="card">
+            <h3>03 · Apply review guidance</h3>
+            <p>Use the reviewer guide to follow a consistent process when assessing AI-generated Swahili content.</p>
+            <a class="card-link" href="reviewer-guide.html">Read Reviewer Guide →</a>
+          </article>
         </div>
-        <div class="review-output" id="reviewOutput" aria-live="polite">
-          <div class="output-placeholder"><span>✳</span><p>Your review notes will appear here.</p></div>
-        </div>
-        <p class="disclaimer">Prototype note: the review uses simple illustrative checks and does not verify factual accuracy, safety or cultural suitability. Human reviewers and a documented methodology are required.</p>
+      </section>
+
+      <section class="section notice">
+        <strong>Important: prototype status and data handling</strong>
+        <p>
+          SAQS is currently a prototype, not a scientifically validated benchmark.
+          Scores are provided by human reviewers and should not be treated as proof
+          that one AI model is universally better than another.
+        </p>
+        <p>
+          The current analytics dashboard stores imported reports in the browser's
+          local storage on the device being used. Reports are not automatically
+          uploaded to a central SAQS database. Export JSON backups if you need to
+          keep copies, and do not submit passwords or sensitive personal information.
+        </p>
+        <p><a class="card-link" href="privacy.html">Read the Privacy Notice →</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 SAQS — Swahili AI Quality Studio · Prototype</p>
+      <div class="footer-links">
+        <a href="evaluation.html">Evaluation</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="reviewer-guide.html">Reviewer Guide</a>
+        <a href="privacy.html">Privacy Notice</a>
       </div>
-    </section>
-
-    <section class="section-wrap section-block" id="method">
-      <div class="section-heading"><div class="eyebrow">03 / OUR APPROACH</div><h2>Quality is more than<br><span class="gradient-text">a fluent sentence.</span></h2></div>
-      <div class="criteria-grid">
-        <article class="criterion"><span class="criterion-no">01</span><div class="criterion-icon">Aa</div><h3>Language naturalness</h3><p>Is the Swahili clear, grammatical and natural for the intended audience?</p></article>
-        <article class="criterion"><span class="criterion-no">02</span><div class="criterion-icon">✓</div><h3>Meaning & accuracy</h3><p>Does the response answer the question correctly and preserve its intended meaning?</p></article>
-        <article class="criterion"><span class="criterion-no">03</span><div class="criterion-icon">⌖</div><h3>Context & culture</h3><p>Does the response respect context and avoid unsupported assumptions or stereotypes?</p></article>
-        <article class="criterion"><span class="criterion-no">04</span><div class="criterion-icon">⛨</div><h3>Safety & clarity</h3><p>Is the response appropriately safe, understandable and transparent about uncertainty?</p></article>
-      </div>
-      <div class="method-callout"><span class="callout-mark">✳</span><p><b>Our principle</b><br>Evaluation should be transparent, repeatable and informed by Swahili speakers—not based on a single automated score.</p></div>
-    </section>
-
-    <section class="section-wrap section-block research-section" id="research">
-      <div class="section-heading"><div class="eyebrow">04 / RESEARCH IN PROGRESS</div><h2>Building the evidence,<br><span class="gradient-text">one test at a time.</span></h2><p>We intend to publish transparent evaluation examples and methods as the project develops. No research findings or benchmark results are claimed at this stage.</p></div>
-      <div class="research-cards">
-        <article class="glass-card research-card"><div class="research-tag">PLANNED WORK</div><h3>Swahili evaluation set</h3><p>A carefully documented collection of prompts and response examples across everyday and higher-stakes topics.</p><span class="card-arrow">↗</span></article>
-        <article class="glass-card research-card"><div class="research-tag">PLANNED WORK</div><h3>Human review guide</h3><p>A practical rubric for reviewers to assess naturalness, meaning, context and safety consistently.</p><span class="card-arrow">↗</span></article>
-        <article class="glass-card research-card"><div class="research-tag">PLANNED WORK</div><h3>Public findings</h3><p>Clear reports that explain what was tested, what was found, limitations and what should be improved.</p><span class="card-arrow">↗</span></article>
-      </div>
-    </section>
-
-    <section class="section-wrap section-block about-section" id="about">
-      <div class="about-box">
-        <div><div class="eyebrow">05 / ABOUT SAQS</div><h2>A small initiative<br>with an <span class="gradient-text">open mission.</span></h2></div>
-        <div class="about-copy"><p>SAQS — Swahili AI Quality Studio — is an early-stage initiative based in Tanzania. We want to help make AI systems more useful and trustworthy for people who communicate in Swahili.</p><p>We are at the beginning of this journey. Our next steps are to build a working evaluation prototype, consult Swahili speakers, document our methods and publish useful open resources.</p><div class="founder-note"><span class="founder-avatar">S</span><span><b>Project status</b><small>Early-stage · Prototype in development</small></span></div></div>
-      </div>
-    </section>
-
-    <section class="section-wrap contact-section" id="contact">
-      <div class="contact-content"><div class="eyebrow">06 / JOIN THE WORK</div><h2>Help shape better<br><span class="gradient-text">Swahili AI.</span></h2><p>Are you a Swahili speaker, researcher, educator or developer interested in language technology? We welcome thoughtful collaboration.</p><a class="button button-primary" href="mailto:abdulbasitswaleh393@gmail.com?subject=SAQS%20collaboration%20interest">Contact the project <span>↗</span></a></div>
-      <div class="contact-art"><div class="contact-ring ring-one"></div><div class="contact-ring ring-two"></div><div class="contact-center">S<span>A</span>QS</div><div class="contact-caption">LANGUAGE FOR EVERYONE</div></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">S<span>A</span></span><span class="brand-name">SAQS<small>SWahili AI Quality Studio</small></span></a><p>Building a more inclusive AI future, one language at a time.</p><div class="footer-bottom"><span>© <span id="year"></span> SAQS Initiative</span><span>Made with purpose in Tanzania 🇹🇿</span><a href="#home">Back to top ↑</a></div></footer>
-  <script src="script.js"></script>
+    </footer>
+  </div>
 </body>
 </html>
